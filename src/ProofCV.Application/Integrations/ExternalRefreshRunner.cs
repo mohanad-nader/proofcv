@@ -9,7 +9,7 @@ public sealed class ExternalRefreshRunner(IAppDbContext db, IClock clock, ICodef
 {
     public const int BatchSize = 50;
     private static readonly TimeSpan ExtendWhenLessThan = TimeSpan.FromDays(14);
-    private sealed record ActiveSuccess(Guid ClaimId, string SourceKey, DateTime? ExpiresAt);
+    private sealed record ActiveSuccess(Guid Id, Guid ClaimId, string SourceKey, DateTime? ExpiresAt);
 
     public async Task<int> RunBatchAsync(CancellationToken ct)
     {
@@ -42,7 +42,7 @@ public sealed class ExternalRefreshRunner(IAppDbContext db, IClock clock, ICodef
         var superseded = (await db.VerificationAttempts.AsNoTracking().Where(a => a.SupersedesAttemptId != null && ids.Contains(a.SupersedesAttemptId.Value))
             .Select(a => a.SupersedesAttemptId!.Value).ToListAsync()).ToHashSet();
         return succ.Where(s => !superseded.Contains(s.Id)).GroupBy(s => new { s.ClaimId, s.SourceKey })
-            .Select(g => new ActiveSuccess(g.Key.ClaimId, g.Key.SourceKey, g.Max(x => x.ExpiresAt))).ToList();
+            .Select(g => new ActiveSuccess(g.OrderByDescending(x => x.ExpiresAt).First().Id, g.Key.ClaimId, g.Key.SourceKey, g.Max(x => x.ExpiresAt))).ToList();
     }
 
     // ======[ Codeforces ]=========
@@ -98,8 +98,7 @@ public sealed class ExternalRefreshRunner(IAppDbContext db, IClock clock, ICodef
             if (still is null) continue;                                                      // service unavailable, keep as is
             if (still == false)
             {
-                await recorder.AppendAsync(new AppendAttemptRequest(s.ClaimId, VerificationMethod.ExternalApi, AttemptOutcome.Failed, null, s.SourceKey,
-                    ExternalSnapshots.GitHubVerifier, ErrorMessage: "The repository relationship could not be confirmed again."));
+                await recorder.SupersedeAsync(s.ClaimId, s.Id, AttemptOutcome.Failed, "The repository relationship could not be confirmed again.", ct);
                 await notify.NotifyAsync(new NotificationRequest(link.UserId, NotificationType.ExternalSyncChange, "Project verification lost",
                     $"GitHub no longer shows {link.Handle} as owner or contributor of {repoName}.", "/candidate/claims"));
             }

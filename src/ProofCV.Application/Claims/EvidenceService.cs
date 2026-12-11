@@ -17,7 +17,7 @@ public sealed class EvidenceService(IAppDbContext db, IFileStorage storage, IPla
             return Result<Guid>.Fail(ErrorCodes.Validation, $"A claim can have at most {p.MaxEvidencePerClaim} evidence items.");
 
         // read at most MaxUploadBytes + 1 so oversize is detected without buffering a huge upload
-        var buffer = new MemoryStream();
+        using var buffer = new MemoryStream();
         var chunk = new byte[81920]; int read;
         while ((read = await content.ReadAsync(chunk, ct)) > 0)
         {

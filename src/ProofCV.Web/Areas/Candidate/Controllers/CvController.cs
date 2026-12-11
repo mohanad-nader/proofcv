@@ -54,7 +54,9 @@ public sealed class CvController(ICvService cv, ProfileService profiles, IClaimP
             return RedirectToAction(nameof(Index));
         }
         var order = string.IsNullOrWhiteSpace(sectionOrder) ? null : SectionCatalog.Normalize(sectionOrder.Split(',', StringSplitOptions.RemoveEmptyEntries));
-        var options = new CvOptions((templateKey ?? p.TemplateKey).Trim().ToLowerInvariant(), claimIds is { Length: > 0 } ? claimIds : null, order, score, email);
+        var key = (templateKey ?? p.TemplateKey).Trim().ToLowerInvariant();
+        if (!cv.Templates.Any(t => string.Equals(t.Key, key, StringComparison.OrdinalIgnoreCase))) key = p.TemplateKey;
+        var options = new CvOptions(key, claimIds is { Length: > 0 } ? claimIds : null, order, score, email);
         var bytes = await cv.RenderPdfAsync(id, options, ct);
         Response.Headers.CacheControl = "private, no-store";
         return inline ? File(bytes, "application/pdf") : File(bytes, "application/pdf", $"ProofCV-{p.Slug}.pdf");

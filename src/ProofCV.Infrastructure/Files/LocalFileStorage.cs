@@ -16,7 +16,7 @@ public sealed partial class LocalFileStorage : IFileStorage
     {
         var configured = cfg["Storage:Root"];
         if (string.IsNullOrWhiteSpace(configured)) configured = Path.Combine("App_Data", "uploads");
-        _root = Path.GetFullPath(Path.IsPathRooted(configured) ? configured : Path.Combine(env.ContentRootPath, configured));
+        _root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.IsPathRooted(configured) ? configured : Path.Combine(env.ContentRootPath, configured)));
         _clock = clock;
     }
 

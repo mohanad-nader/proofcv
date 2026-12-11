@@ -74,12 +74,12 @@ public sealed class LinkCheckStrategy(IHttpClientFactory http, IAppDbContext db,
         }
     }
 
-    private static Task<HttpResponseMessage> SendAsync(HttpClient c, Uri u, HttpMethod m, bool range, CancellationToken ct)
+    private static async Task<HttpResponseMessage> SendAsync(HttpClient c, Uri u, HttpMethod m, bool range, CancellationToken ct)
     {
-        var req = new HttpRequestMessage(m, u);
+        using var req = new HttpRequestMessage(m, u);
         req.Headers.UserAgent.ParseAdd("ProofCV-LinkCheck/1.0");
         if (range) req.Headers.Range = new System.Net.Http.Headers.RangeHeaderValue(0, 0);
-        return c.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);        // body is never read
+        return await c.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);        // body is never read
     }
 
     // http(s) only, no userinfo, ports 80/443, length <= 2000, no literal private IP

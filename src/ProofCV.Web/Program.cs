@@ -27,8 +27,8 @@ app.UseHttpsRedirection();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseRateLimiter();
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseMiddleware<SuspendedUserMiddleware>();       // signs out users whose Status != Active
 app.UseAuthorization();
 app.MapControllers();                               // attribute routing only (decision 1)

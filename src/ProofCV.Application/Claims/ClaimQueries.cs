@@ -60,10 +60,11 @@ public sealed class ClaimQueries(IAppDbContext db, IClock clock)
         var history = c.Attempts.OrderByDescending(a => a.StartedAt)
             .Select(a => new AttemptVm(a.Id, a.Method, a.Outcome, a.ProducedLevel, a.StartedAt, a.CompletedAt, a.VerifierDisplay, AttemptNoteBuilder.Build(a.Method, a.Outcome, a.ResultJson), a.ExpiresAt)).ToList();
 
+        var pendingCount = c.Attempts.Count(a => a.Outcome == AttemptOutcome.Pending);
         var pendingMethods = c.Attempts.Where(a => a.Outcome == AttemptOutcome.Pending).Select(a => a.Method).ToHashSet();
         var allowed = Enum.GetValues<VerificationMethod>().Where(m => m is not (VerificationMethod.None or VerificationMethod.SelfClaimed or VerificationMethod.AdminDecision) && (type.AllowedMethods & m) != 0)
             .Where(m => m == VerificationMethod.Referee || !pendingMethods.Contains(m)).ToList();      // several referee requests may run in parallel
-        if (pendingMethods.Count >= 3) allowed.Clear();
+        if (pendingCount >= 3) allowed.Clear();
 
         var referees = await db.RefereeRequests.AsNoTracking().Where(r => r.ClaimId == claimId).OrderByDescending(r => r.CreatedAt)
             .Select(r => new RefereeRequestVm(r.Id, r.ClaimId, c.Title, r.RefereeName, r.RefereeEmail, r.Response, r.ExpiresAt, r.RespondedAt, r.ReminderCount)).ToListAsync(ct);

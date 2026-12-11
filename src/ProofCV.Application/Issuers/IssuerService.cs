@@ -42,10 +42,10 @@ public sealed class IssuerService(IAppDbContext db, IClock clock, IAuditLogger a
         if (org is null) return Result.Fail(ErrorCodes.NotFound, "Organization not found.");
         var owner = org.Members.FirstOrDefault(m => m.IsOwner) ?? org.Members.FirstOrDefault();
         if (owner is null) return Result.Fail(ErrorCodes.Validation, "Organization has no member.");
-        org.Status = IssuerStatus.Approved; org.ReviewedById = adminId; org.ReviewedAt = clock.UtcNow; org.ReviewNote = null;
-        await db.SaveChangesAsync();
         var role = await roles.AddToRoleAsync(owner.UserId, RoleNames.Issuer);
         if (!role.Succeeded) return role;
+        org.Status = IssuerStatus.Approved; org.ReviewedById = adminId; org.ReviewedAt = clock.UtcNow; org.ReviewNote = null;
+        await db.SaveChangesAsync();
         await audit.LogAsync(AuditActions.IssuerApproved, "Organization", org.Id.ToString());
         await Decision(org, owner.UserId, "Approved", "Your organization was approved. You can now issue credentials.", "");
         return Result.Ok();

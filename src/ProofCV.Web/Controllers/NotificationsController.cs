@@ -24,6 +24,6 @@ public sealed class NotificationsController(INotificationQuery query) : Controll
     {
         await query.MarkReadAsync(User.GetUserId(), id, ct);
         if (Request.Headers["X-Requested-With"] == "fetch") return NoContent();
-        return Redirect(Request.Headers.Referer.ToString() is { Length: > 0 } r && Uri.TryCreate(r, UriKind.Absolute, out var u) && u.Host == Request.Host.Host ? u.PathAndQuery : "/notifications");
+        return Redirect(Request.Headers.Referer.ToString() is { Length: > 0 } r && Uri.TryCreate(r, UriKind.Absolute, out var u) && u.Host == Request.Host.Host && Url.IsLocalUrl(u.PathAndQuery) ? u.PathAndQuery : "/notifications");
     }
 }

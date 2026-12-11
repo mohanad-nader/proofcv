@@ -21,7 +21,7 @@ public sealed class EmailDispatcher(IAppDbContext db, IClock clock, EmailTemplat
         foreach (var id in ids)
         {
             var lockUntil = now.AddMinutes(2);
-            var locked = await db.EmailOutbox.Where(e => e.Id == id && (e.LockedUntil == null || e.LockedUntil < now))
+            var locked = await db.EmailOutbox.Where(e => e.Id == id && e.Status == EmailStatus.Pending && (e.LockedUntil == null || e.LockedUntil < now))
                 .ExecuteUpdateAsync(s => s.SetProperty(e => e.LockedUntil, lockUntil), ct);
             if (locked == 0) continue;                         // someone else took it
 

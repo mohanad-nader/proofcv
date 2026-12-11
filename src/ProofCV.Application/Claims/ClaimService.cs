@@ -15,7 +15,7 @@ public sealed class ClaimService(IAppDbContext db, IVerificationRecorder recorde
         if (type is null) return Result<Guid>.Fail(ErrorCodes.Validation, "Unknown claim type.");
         var valid = ClaimValidator.Validate(r.Title, r.Organization, r.Description, r.StartDate, r.EndDate, ClaimFieldSchema.Parse(type.FieldSchemaJson), r.Data);
         if (!valid.Succeeded) return Result<Guid>.Fail(valid.ErrorCode!, valid.Error!);
-        if (r.CertificateId is not null && !await db.Certificates.AnyAsync(c => c.Id == r.CertificateId, ct)) return Result<Guid>.Fail(ErrorCodes.NotFound, "Certificate not found.");
+        if (r.CertificateId is not null && !await db.Certificates.AnyAsync(c => c.Id == r.CertificateId && c.RecipientUserId == ownerId, ct)) return Result<Guid>.Fail(ErrorCodes.NotFound, "Certificate not found.");
 
         var now = clock.UtcNow;
         var next = (await db.Claims.Where(c => c.OwnerId == ownerId).MaxAsync(c => (int?)c.SortOrder, ct) ?? -1) + 1;
