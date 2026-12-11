@@ -1,6 +1,6 @@
 namespace ProofCV.Application.Abstractions;
 
-// ======[ Claims.cs ]=========  (implemented by B)
+// ======[ Claims.cs ]=========
 public interface IClaimService
 {
     Task<Result<Guid>> CreateAsync(Guid ownerId, CreateClaimRequest request, CancellationToken ct = default);
