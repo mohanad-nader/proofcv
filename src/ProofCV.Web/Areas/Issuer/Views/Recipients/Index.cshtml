@@ -1,0 +1,13 @@
+@model ProofCV.Web.Areas.Issuer.Models.Recipients.IndexVm
+@{ ViewData["Title"] = "Recipients"; }
+<h1 class="h4 mb-3">Recipients</h1>
+@if (Model.Page.Items.Count == 0) { <p class="text-muted">No recipients yet.</p> }
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Name</th><th>Email</th><th>Credentials</th><th>Last issued</th></tr></thead>
+        <tbody>
+        @foreach (var x in Model.Page.Items) { <tr><td dir="auto">@x.Name</td><td>@x.Email</td><td>@x.Count</td><td>@x.LastIssuedAt.ToString("d MMM yyyy")</td></tr> }
+        </tbody></table></div>
+    <partial name="_Pager" model="@((Model.Page.Page, Model.Page.PageSize, Model.Page.TotalCount, "Index", (string?)null, (string?)null))" />
+}

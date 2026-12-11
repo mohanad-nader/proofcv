@@ -1,0 +1,24 @@
+@model ProofCV.Application.Certificates.IssuerHomeData
+@{ ViewData["Title"] = "Issuer dashboard"; }
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+@section PageActions { <a class="btn btn-primary" href="/issuer/certificates/issue"><i class="bi bi-plus-lg"></i> Issue credential</a> }
+<h1 class="h4 mb-3" dir="auto">@Model.OrganizationName</h1>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Issued</div><div class="fs-3">@Model.Issued</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Active</div><div class="fs-3">@Model.Active</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Revoked</div><div class="fs-3">@Model.Revoked</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Expiring in 30 days</div><div class="fs-3">@Model.ExpiringSoon</div></div></div></div>
+</div>
+<h2 class="h5">Recent credentials</h2>
+@if (Model.Recent.Count == 0) { <p class="text-muted">Nothing issued yet. Create a template, then issue your first credential.</p> }
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Credential</th><th>Recipient</th><th>Issued</th><th>State</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Recent)
+        {
+            <tr><td><a asp-controller="Certificates" asp-action="Details" asp-route-id="@c.Id" dir="auto">@c.Title</a></td><td dir="auto">@c.RecipientName</td><td>@c.IssuedAt.ToString("d MMM yyyy")</td><td class="pcv-state-@c.State">@c.State</td></tr>
+        }
+        </tbody></table></div>
+}

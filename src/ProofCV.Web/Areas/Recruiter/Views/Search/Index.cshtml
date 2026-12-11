@@ -1,0 +1,66 @@
+@model SearchVm
+@{
+    ViewData["Title"] = "Search candidates";
+    var here = Context.Request.Path + Context.Request.QueryString;
+}
+<h1 class="h3">Search candidates</h1>
+<p class="text-muted small">Only public profiles appear. A skill filter matches skills on public, verified claims.</p>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4"><label class="form-label" for="keyword">Keyword</label><input id="keyword" name="keyword" value="@Model.Keyword" class="form-control" /></div>
+    <div class="col-md-4"><label class="form-label" for="skills">Verified skills (comma separated, max 5)</label><input id="skills" name="skills" value="@Model.Skills" class="form-control" /></div>
+    <div class="col-md-4"><label class="form-label" for="location">Location</label><input id="location" name="location" value="@Model.Location" class="form-control" /></div>
+    <div class="col-md-3">
+        <label class="form-label" for="minLevel">Minimum level</label>
+        <select id="minLevel" name="minLevel" class="form-select">
+            <option value="">Any</option>
+            @foreach (var l in new[] { VerificationLevel.LinkChecked, VerificationLevel.EmailVerified, VerificationLevel.RefereeConfirmed, VerificationLevel.AccountApiVerified, VerificationLevel.IssuerVerified })
+            {
+                <option value="@((int)l)" selected="@(Model.MinLevel == l)">@VerificationLabels.DisplayName(l)</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3"><label class="form-label" for="minScore">Minimum trust score</label><input id="minScore" name="minScore" type="number" min="0" max="100" value="@Model.MinScore" class="form-control" /></div>
+    <div class="col-md-3">
+        <label class="form-label" for="type">Has verified claim of type</label>
+        <select id="type" name="type" class="form-select">
+            <option value="">Any</option>
+            @foreach (var t in new[] { "education", "training", "employment", "project", "skill", "achievement", "competitive" })
+            {
+                <option value="@t" selected="@(Model.Type == t)">@t</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+
+@if (Model.Result is { } res)
+{
+    <p class="text-muted">@res.TotalCount result(s)</p>
+    @foreach (var c in res.Items)
+    {
+        <article class="card card-body mb-3">
+            <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div>
+                    <h2 class="h5 mb-0"><a href="/p/@c.Slug" dir="auto">@c.DisplayName</a></h2>
+                    <p class="mb-1" dir="auto">@c.Headline</p>
+                    <p class="small text-muted mb-1" dir="auto">@c.Location</p>
+                </div>
+                <div>@if (c.TrustBand != "Not shown") { @await Component.InvokeAsync("TrustScoreBadge", new { score = c.TrustScore, band = c.TrustBand }) }</div>
+            </div>
+            <p class="small mb-1">
+                @foreach (var kv in c.VerifiedCountByLevel.OrderByDescending(k => k.Key)) { <span class="me-2 @VerificationLabels.CssClass(kv.Key)">@VerificationLabels.DisplayName(kv.Key): @kv.Value</span> }
+            </p>
+            <p class="small mb-2">@foreach (var s in c.TopSkills) { <span class="skill-chip" dir="auto">@s</span> }</p>
+            <form method="post" action="/recruiter/saved/save" asp-antiforgery="true" class="d-flex gap-2 align-items-center">
+                <input type="hidden" name="CandidateId" value="@c.UserId" /><input type="hidden" name="ReturnUrl" value="@here" />
+                <input name="ShortlistName" list="shortlists" maxlength="80" placeholder="Shortlist (optional)" class="form-control form-control-sm" style="max-width:220px" />
+                <button class="btn btn-outline-primary btn-sm">Save</button>
+                @if (Model.HasCompany) { <a class="btn btn-primary btn-sm" href="/p/@c.Slug">Open profile to contact</a> }
+            </form>
+        </article>
+    }
+    <datalist id="shortlists">@foreach (var s in Model.Shortlists) { <option value="@s"></option> }</datalist>
+    @if (res.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "search", title = "No matching candidates", text = "Try fewer filters." }) }
+    @await Component.InvokeAsync("Pagination", res)
+}

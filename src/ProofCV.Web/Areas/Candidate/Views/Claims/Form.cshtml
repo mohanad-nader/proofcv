@@ -1,0 +1,25 @@
+@model ClaimFormVm
+@{ var editing = Model.Id is not null; ViewData["Title"] = editing ? "Edit claim" : "New claim"; var action = editing ? $"/candidate/claims/{Model.Id}/edit" : "/candidate/claims/create"; }
+<h1 class="h3 mb-1">@(editing ? "Edit claim" : "New claim")</h1><p class="text-muted">@Model.Type?.DisplayName</p>
+@if (editing) { <div class="alert alert-warning">Changing the title, organisation, dates or key links resets earlier verification. Description and skills can be edited freely.</div> }
+<form method="post" action="@action" class="card card-body" style="max-width:760px" novalidate>
+  @Html.AntiForgeryToken()
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+  <input type="hidden" asp-for="ClaimTypeId" />
+  <div class="mb-3"><label class="form-label" asp-for="Title">Title</label><input class="form-control" asp-for="Title" dir="auto" /><span class="text-danger small" asp-validation-for="Title"></span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Organization">Organisation</label><input class="form-control" asp-for="Organization" dir="auto" /></div>
+  <div class="row g-3 mb-3">
+    <div class="col-md-4"><label class="form-label" asp-for="StartDate">Start date</label><input class="form-control" asp-for="StartDate" type="date" /></div>
+    <div class="col-md-4"><label class="form-label" asp-for="EndDate">End date</label><input class="form-control" asp-for="EndDate" type="date" /></div>
+    <div class="col-md-4 d-flex align-items-end"><div class="form-check"><input class="form-check-input" asp-for="IsCurrent" /><label class="form-check-label" asp-for="IsCurrent">Ongoing</label></div></div>
+  </div>
+  @foreach (var f in Model.Fields) {
+    var val = Model.Data.GetValueOrDefault(f.Key) ?? "";
+    <div class="mb-3"><label class="form-label" for="data-@f.Key">@f.Label@(f.Required ? " *" : "")</label>
+    @if (f.Type == "select") { <select class="form-select" id="data-@f.Key" name="Data[@f.Key]"><option value=""></option>@foreach (var o in f.Options ?? []) { <option value="@o" selected="@(o == val)">@o</option> }</select> }
+    else { <input class="form-control" id="data-@f.Key" name="Data[@f.Key]" value="@val" type="@(f.Type switch { "url" => "url", "number" => "number", "date" => "date", _ => "text" })" dir="auto" maxlength="@(f.Max ?? 200)" /> }
+    </div> }
+  <div class="mb-3"><label class="form-label" asp-for="Description">Description</label><textarea class="form-control" asp-for="Description" rows="4" dir="auto"></textarea></div>
+  <div class="mb-3"><label class="form-label" asp-for="SkillsCsv">Skills (comma separated, up to 10)</label><input class="form-control" asp-for="SkillsCsv" dir="auto" /></div>
+  <div class="d-flex gap-2"><button class="btn btn-primary" type="submit">Save</button><a class="btn btn-outline-secondary" href="@(editing ? "/candidate/claims/" + Model.Id : "/candidate/claims")">Cancel</a></div>
+</form>

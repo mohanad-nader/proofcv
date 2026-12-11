@@ -1,0 +1,14 @@
+@model ProofCV.Application.Platform.DisputeDetail
+@{ ViewData["Title"] = "Dispute"; var d = Model.Dispute; bool open = d.Status is DisputeStatus.Open or DisputeStatus.UnderReview; }
+<h1 class="h3">@d.Type report</h1>
+<dl class="row"><dt class="col-sm-3">Status</dt><dd class="col-sm-9">@d.Status</dd>
+<dt class="col-sm-3">Raised by</dt><dd class="col-sm-9" dir="ltr">@Model.RaisedByEmail</dd>
+<dt class="col-sm-3">Target</dt><dd class="col-sm-9" dir="auto">@Model.TargetSummary</dd>
+<dt class="col-sm-3">Reason</dt><dd class="col-sm-9" dir="auto">@d.Reason</dd>
+@if (!open) { <dt class="col-sm-3">Resolution</dt><dd class="col-sm-9" dir="auto">@d.ResolutionNote (by @Model.ResolvedByEmail, @d.ResolvedAt?.ToString("yyyy-MM-dd"))</dd> }</dl>
+@if (open) {
+<form method="post" action="/admin/disputes/@d.Id/resolve" class="card card-body">
+  @Html.AntiForgeryToken()
+  <label class="form-label" for="note">Resolution note (required)</label><textarea id="note" name="Note" class="form-control mb-3" rows="3" minlength="3" maxlength="2000" required></textarea>
+  <div class="d-flex gap-2"><button class="btn btn-danger" name="Upheld" value="true">Uphold</button><button class="btn btn-secondary" name="Upheld" value="false">Dismiss</button></div>
+</form> }

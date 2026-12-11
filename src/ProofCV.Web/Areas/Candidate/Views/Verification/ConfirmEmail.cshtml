@@ -1,0 +1,6 @@
+@model ProofCV.Application.Verification.EmailChallengePreview
+@{ ViewData["Title"] = "Confirm email"; }
+<div style="max-width:560px"><h1 class="h3">Confirm control of this address</h1>
+<p>You are confirming an address at <strong dir="ltr">@Model.Domain</strong> for the claim <strong dir="auto">@Model.ClaimTitle</strong>.</p>
+<form method="post" action="/candidate/verification/confirm-email">
+  @Html.AntiForgeryToken()<input type="hidden" name="token" value="@ViewBag.Token" /><button class="btn btn-primary">Yes, confirm</button> <a class="btn btn-outline-secondary" href="/candidate/claims/@Model.ClaimId">Cancel</a></form></div>

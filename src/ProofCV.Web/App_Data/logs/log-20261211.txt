@@ -1,0 +1,300 @@
+2026-12-11 00:30:12.849 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 00:42:28.815 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 00:42:28.914 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:31:19.221 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:31:19.256 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:31:20.442 +02:00 [WRN] No XML encryptor configured. Key {03c10409-5b6a-47fd-8e13-20beced1fe9d} may be persisted to storage in unencrypted form.
+2026-12-11 05:31:20.488 +02:00 [ERR] Hosting failed to start
+System.InvalidOperationException: Unable to configure HTTPS endpoint. No server certificate was specified, and the default developer certificate could not be found or is out of date.
+To generate a developer certificate run 'dotnet dev-certs https'. To trust the certificate (Windows and macOS only) run 'dotnet dev-certs https --trust'.
+For more information on configuring HTTPS see https://go.microsoft.com/fwlink/?linkid=848054.
+   at Microsoft.AspNetCore.Hosting.ListenOptionsHttpsExtensions.UseHttps(ListenOptions listenOptions, Action`1 configureOptions)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-12-11 05:31:47.126 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:31:47.161 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:31:48.424 +02:00 [WRN] No XML encryptor configured. Key {61a5152c-635c-4716-8a81-f2560fccf17b} may be persisted to storage in unencrypted form.
+2026-12-11 05:32:50.869 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:32:50.900 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:32:52.099 +02:00 [WRN] No XML encryptor configured. Key {fa04371d-a378-4e6b-98b8-9d676f009052} may be persisted to storage in unencrypted form.
+2026-12-11 05:33:45.927 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:33:45.959 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:33:47.244 +02:00 [WRN] No XML encryptor configured. Key {69ca2ab3-89b8-4c5f-9426-8b0297d33d8c} may be persisted to storage in unencrypted form.
+2026-12-11 05:34:19.861 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:34:19.894 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:34:21.102 +02:00 [WRN] No XML encryptor configured. Key {185dca42-f626-45e6-ae05-cb2859d0976f} may be persisted to storage in unencrypted form.
+2026-12-11 05:34:25.148 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:34:28.108 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:35:13.089 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:35:13.121 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:35:14.382 +02:00 [WRN] No XML encryptor configured. Key {8da1b376-cf76-471f-aebf-b0783bdbe995} may be persisted to storage in unencrypted form.
+2026-12-11 05:35:24.535 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033524531_burner.cand.f2d4e9_example.com_confirm-email.html. First link: https://127.0.0.1:7055/account/confirm-email?userId=01a2632b-5d73-7533-9c23-88ff407f1866&token=MDgyMDQ5
+2026-12-11 05:35:26.914 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:35:39.459 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033539458_ref.4d119a_stanford.edu_referee-invitation.html. First link: https://127.0.0.1:7055/r/7rh51DfAzPMpeErFqjEot_Qcxl7rEePfcccWXOpuQDY
+2026-12-11 05:35:40.058 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:35:40.061 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:35:40.074 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:35:40.075 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:35:40.093 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:35:40.094 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:35:40.098 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:35:40.098 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:35:41.833 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:36:08.038 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:36:08.070 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:36:09.325 +02:00 [WRN] No XML encryptor configured. Key {0a262f6b-684c-42aa-a040-bb935b527141} may be persisted to storage in unencrypted form.
+2026-12-11 05:36:19.547 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033619543_burner.cand.740359_example.com_confirm-email.html. First link: https://127.0.0.1:7055/account/confirm-email?userId=01a2632c-346e-766e-92a3-644f1599abf6&token=MzY4MTM2
+2026-12-11 05:36:22.319 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:36:34.407 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033634406_ref.6c845f_stanford.edu_referee-invitation.html. First link: https://127.0.0.1:7055/r/BhdwvPIcdtl3iQ3MFnGlmahWB0Ytp0M_gdobWf52L0Y
+2026-12-11 05:36:35.412 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:36:35.414 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:36:35.427 +02:00 [ERR] The view 'Show' was not found. Searched locations: ["/Views/Referee/Show.cshtml","/Views/Shared/Show.cshtml"]
+2026-12-11 05:36:35.427 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Show' was not found. The following locations were searched:
+/Views/Referee/Show.cshtml
+/Views/Shared/Show.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:36:35.584 +02:00 [ERR] The view 'Thanks' was not found. Searched locations: ["/Views/Referee/Thanks.cshtml","/Views/Shared/Thanks.cshtml"]
+2026-12-11 05:36:35.585 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Thanks' was not found. The following locations were searched:
+/Views/Referee/Thanks.cshtml
+/Views/Shared/Thanks.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:36:35.592 +02:00 [INF] Referee link rejected: used
+2026-12-11 05:36:35.592 +02:00 [ERR] The view 'Invalid' was not found. Searched locations: ["/Views/Referee/Invalid.cshtml","/Views/Shared/Invalid.cshtml"]
+2026-12-11 05:36:35.592 +02:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: The view 'Invalid' was not found. The following locations were searched:
+/Views/Referee/Invalid.cshtml
+/Views/Shared/Invalid.cshtml
+   at Microsoft.AspNetCore.Mvc.ViewEngines.ViewEngineResult.EnsureSuccessful(IEnumerable`1 originalLocations)
+   at Microsoft.AspNetCore.Mvc.ViewFeatures.ViewResultExecutor.ExecuteAsync(ActionContext context, ViewResult result)
+   at Microsoft.AspNetCore.Mvc.ViewResult.ExecuteResultAsync(ActionContext context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResultFilterAsync>g__Awaited|30_0[TFilter,TFilterAsync](ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResultExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.ResultNext[TFilter,TFilterAsync](State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeResultFilters()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|25_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at ProofCV.Web.Middleware.SuspendedUserMiddleware.InvokeAsync(HttpContext ctx, IAppDbContext db, SignInManager`1 signIn) in /home/ziad/uni/ProofCV/src/ProofCV.Web/Middleware/SuspendedUserMiddleware.cs:line 23
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Microsoft.AspNetCore.Diagnostics.StatusCodePagesMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-11 05:36:49.403 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033649402_candidate_proofcv.local_verification-result.html. First link: https://127.0.0.1:7055/candidate/claims/01a2632c-5fab-7472-b06c-0b2a811e6a64
+2026-12-11 05:36:49.407 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033649406_candidate_proofcv.local_referee-response.html. First link: https://127.0.0.1:7055/candidate/claims/01a2632c-5fab-7472-b06c-0b2a811e6a64
+2026-12-11 05:36:49.412 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211033649412_student.1acb5f_alexu.edu.eg_email-challenge.html. First link: https://127.0.0.1:7055/candidate/verification/confirm-email?token=jmxWQY-jOF0-Aqr2_Vwc7BOIs00E5L16-Mcj-jABPqs
+2026-12-11 05:36:51.596 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:37:43.310 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:37:43.342 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:37:44.660 +02:00 [WRN] No XML encryptor configured. Key {81125d94-e297-4a21-9e0c-32a9db50246d} may be persisted to storage in unencrypted form.
+2026-12-11 05:37:47.935 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:37:48.399 +02:00 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 05:37:48.451 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:37:48.610 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:41:51.851 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:41:51.884 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:41:53.103 +02:00 [WRN] No XML encryptor configured. Key {0ef219a3-c177-4252-a3a1-f75d40d30ca4} may be persisted to storage in unencrypted form.
+2026-12-11 05:42:03.932 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211034203927_burner.cand.aae8ae_example.com_confirm-email.html. First link: https://127.0.0.1:7055/account/confirm-email?userId=01a26331-730f-739a-bf13-e860899f1150&token=NDAwOTAz
+2026-12-11 05:42:18.127 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211034218126_ref.0ec680_stanford.edu_referee-invitation.html. First link: https://127.0.0.1:7055/r/FMBRhnDlJ2iX95QMGevE4xb5ewqjaS6MeYSY26dV84E
+2026-12-11 05:42:18.339 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:42:18.347 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:42:18.504 +02:00 [INF] Referee link rejected: used
+2026-12-11 05:42:33.185 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211034233184_candidate_proofcv.local_verification-result.html. First link: https://127.0.0.1:7055/candidate/claims/01a26331-9ed5-7907-8f82-48f2dfad151f
+2026-12-11 05:42:33.190 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211034233190_candidate_proofcv.local_referee-response.html. First link: https://127.0.0.1:7055/candidate/claims/01a26331-9ed5-7907-8f82-48f2dfad151f
+2026-12-11 05:42:33.193 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211034233193_student.c24692_alexu.edu.eg_email-challenge.html. First link: https://127.0.0.1:7055/candidate/verification/confirm-email?token=Xh7J9WI4JbM7X0qfYL6E0uBb3TGRoRPnDeHKOhHh3Zg
+2026-12-11 05:42:44.845 +02:00 [WRN] Using an in-memory repository. Keys will not be persisted to storage.
+2026-12-11 05:42:44.877 +02:00 [WRN] Neither user profile nor HKLM registry available. Using an ephemeral key repository. Protected data will be unavailable when application exits.
+2026-12-11 05:42:46.203 +02:00 [WRN] No XML encryptor configured. Key {0e79156d-dddf-4092-9c5d-7f05c6b1418f} may be persisted to storage in unencrypted form.
+2026-12-11 05:42:50.023 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:42:50.190 +02:00 [WRN] The 'Cache-Control' and 'Pragma' headers have been overridden and set to 'no-cache, no-store' and 'no-cache' respectively to prevent caching of this response. Any response that uses antiforgery should not be cached.
+2026-12-11 05:46:57.994 +02:00 [WRN] No XML encryptor configured. Key {484190f0-c5c0-475f-a283-3df9d7fa6f29} may be persisted to storage in unencrypted form.
+2026-12-11 05:46:58.221 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 05:52:01.009 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 05:53:10.962 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211035310959_ziad_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a2633b-8b4f-721e-af17-6ff1a66f5591&token=MjA4MDUw
+2026-12-11 05:53:40.916 +02:00 [INF] Email written to /home/ziad/uni/ProofCV/src/ProofCV.Web/App_Data/emails/20261211035340915_ziad_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a2633b-8b4f-721e-af17-6ff1a66f5591&token=MjA4MDUw
+2026-12-11 08:27:39.605 +02:00 [WRN] No XML encryptor configured. Key {2ea2d13a-f5ba-43c4-9f80-dc43576de585} may be persisted to storage in unencrypted form.
+2026-12-11 08:27:39.930 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 08:36:49.863 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211063649855_elmalhymahnoud_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263d1-79d6-77f8-bac2-1afb9965a938&token=OTExMzU5
+2026-12-11 08:42:19.796 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211064219795_elmalhymahnoud_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263d1-79d6-77f8-bac2-1afb9965a938&token=NDgwODkx
+2026-12-11 08:48:04.794 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211064804793_elmalhymahmoudai1_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263db-b6cd-7c15-9038-126b6f86de66&token=NDQ5Mjcz
+2026-12-11 08:56:53.855 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 09:01:48.798 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211070148790_mahmoud_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263e8-6285-7172-a0d9-d97656b422a2&token=NjkyMjQ4
+2026-12-11 09:08:33.763 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211070833748_mahmoud_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263e8-6285-7172-a0d9-d97656b422a2&token=OTc0NzA5
+2026-12-11 09:09:33.747 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211070933747_mahmoud_gmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263e8-6285-7172-a0d9-d97656b422a2&token=MzA4NTkw
+2026-12-11 09:17:09.993 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 09:25:04.900 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211072504892_mhmoud_hotman.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263fd-b471-7e62-a4c2-6f32afd04c36&token=Q2ZESjhEclJvaTY2OWNSRG40RGNRMWR0NVlYYkVZeTRaVDRUVGpMU1crQmRRWmx3WFRaSWY0OElsQWxYYVlnMFlHbzJKVmwzU1dRVk5SMExKQ3dVMVpqL0Qwa3FUZVVHOWFlU1FVRGZYVGM0K0M2TnUzZk1RRHJFcU5HYVRQRGJHaGp3aktHOTdhanJTZFBjM2Q2Nk1aeVFJTlZIQ1lHREowL3EydmY1UElGRkNSR2xLWkRRMEJncFErVXJuc2Y3MC9iMy81YlZNd0ZreFR4cU5ORUNiTllCalA0SlVJdHNvYmd0Vlp3NnEyUFo2TjJPOXVVK3hyUUI5bktyMjk0R25MY0ludz09
+2026-12-11 09:26:19.836 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211072619836_mhmoud_hotman.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a263fd-b471-7e62-a4c2-6f32afd04c36&token=Q2ZESjhEclJvaTY2OWNSRG40RGNRMWR0NVlWWWlaMDBiamIySzQyYWpkOEtpMmtGNUxpLzJnTy81Q3pDWEVFY0d0QzEwSGNFL2VLL3hpUnhyaUxTSjlPRmwwYXV5UnFKOGxacEJJOHdweXA5YUZKc1NBbm9VVVJDazQ2NzgzaForbjhFa1d4ZGJFQ1VSZytaYUdIc2h4bklXQnNuQWxOaStXT1RYMlZyWnU4MnAvZWp1YnBab2g0QTBrVmROM291bmE3d1NJc2VtZnVpNVNnalB3eDFOOVlJS2V3NFo4NWV0VWREMG5nRW5iaUxvQkQyT3dmOWIvb1k2K3lmemZMQVJIc2Jadz09
+2026-12-11 09:31:50.272 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 09:37:00.206 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211073700197_mhmoud_hotmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a26408-7dca-7fef-b316-79b7a04df80c&token=MzE5NzQx
+2026-12-11 09:37:11.157 +02:00 [WRN] Email confirmation failed: token decoding failed.

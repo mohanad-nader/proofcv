@@ -1,0 +1,11 @@
+@model ProofCV.Web.Areas.Issuer.Models.Templates.PreviewVm
+@{ ViewData["Title"] = "Template preview"; }
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+@section Scripts { <script src="~/js/issuer.js" asp-append-version="true"></script> }
+@section PageActions { <button type="button" class="btn btn-outline-secondary" data-print><i class="bi bi-printer"></i> Print</button> }
+<p class="text-muted">Preview with sample data.</p>
+<div class="pcv-cert" style="--pcv-accent:@Model.AccentColor">
+    <h2 dir="auto">@Model.Title</h2>
+    <p class="pcv-cert-body" dir="auto">@Model.Body</p>
+    <div class="pcv-cert-meta"><div dir="auto">@Model.OrganizationName</div><div>Sample credential</div></div>
+</div>

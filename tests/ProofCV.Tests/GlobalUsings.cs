@@ -1,0 +1,10 @@
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Configuration;
+global using NSubstitute;
+global using ProofCV.Application.Abstractions;
+global using ProofCV.Domain.Constants;
+global using ProofCV.Domain.Entities.Platform;
+global using ProofCV.Domain.Enums;
+global using ProofCV.Infrastructure.Persistence;
+global using ProofCV.Tests.TestSupport;

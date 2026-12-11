@@ -1,0 +1,31 @@
+@model RecruiterDashboard
+@{ ViewData["Title"] = "Recruiter dashboard"; }
+<h1 class="h3">Recruiter dashboard</h1>
+
+@if (!Model.HasCompany)
+{
+    <div class="alert alert-info">
+        <strong>Getting started</strong>
+        <ul class="mb-0"><li><a href="/recruiter/company">Complete your company profile</a>. Contact requests are disabled until you do.</li></ul>
+    </div>
+}
+
+<form method="get" action="/recruiter/search" class="input-group mb-4">
+    <input name="keyword" class="form-control" placeholder="Search candidates by keyword" aria-label="Keyword" />
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4"><div class="card card-body"><div class="display-6">@Model.Saved</div>Saved candidates</div></div>
+    <div class="col-sm-4"><div class="card card-body"><div class="display-6">@Model.Pending</div>Pending requests</div></div>
+    <div class="col-sm-4"><div class="card card-body"><div class="display-6">@Model.AcceptedThisMonth</div>Accepted this month</div></div>
+</div>
+
+<h2 class="h5">Recently accepted</h2>
+<ul class="list-group">
+    @foreach (var a in Model.RecentAccepted)
+    {
+        <li class="list-group-item"><strong dir="auto">@a.CandidateName</strong> | @a.SharedEmail | @a.At.ToString("d MMM yyyy")@if (a.Slug is not null) { <span> | <a href="/p/@a.Slug">profile</a></span> }</li>
+    }
+    @if (Model.RecentAccepted.Count == 0) { <li class="list-group-item text-muted">No accepted requests yet.</li> }
+</ul>

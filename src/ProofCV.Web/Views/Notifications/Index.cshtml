@@ -1,0 +1,23 @@
+@model PagedResult<NotificationView>
+@{ ViewData["Title"] = "Notifications"; bool unread = ViewBag.UnreadOnly == true; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Notifications</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-sm btn-outline-secondary" href="/notifications?unread=@(!unread)">@(unread ? "Show all" : "Unread only")</a>
+    <form method="post" action="/notifications/read">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-primary" type="submit">Mark all read</button></form>
+  </div>
+</div>
+@if (Model.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "bell-slash", title = "Nothing here", text = "New notifications will appear here." }) }
+else {
+<div class="list-group mb-3">
+@foreach (var n in Model.Items) {
+  <div class="list-group-item @(n.IsRead ? "" : "list-group-item-primary")">
+    <div class="d-flex justify-content-between"><strong>@n.Title</strong><small class="text-muted">@n.CreatedAt.ToString("d MMM yyyy HH:mm") UTC</small></div>
+    <div dir="auto">@n.Body</div>
+    @if (!string.IsNullOrEmpty(n.LinkUrl) && n.LinkUrl.StartsWith('/')) { <a href="@n.LinkUrl" class="small">Open</a> }
+  </div>
+}
+</div>
+@await Component.InvokeAsync("Pagination", new { page = Model.Page, pageSize = Model.PageSize, totalCount = Model.TotalCount, baseUrl = "/notifications" })
+}

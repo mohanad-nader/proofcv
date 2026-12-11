@@ -1,0 +1,23 @@
+@model SettingsVm
+@{ ViewData["Title"] = "Account settings"; }
+<h1 class="h3 mb-3">Account settings</h1>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Profile</h2>
+    <form method="post" action="/account/settings/profile" novalidate>
+  @Html.AntiForgeryToken()
+      <div class="mb-3"><label class="form-label">Email</label><input class="form-control" value="@Model.Email" disabled dir="ltr" /></div>
+      <div class="mb-3"><label class="form-label" asp-for="DisplayName">Display name</label><input class="form-control" asp-for="DisplayName" /><span class="text-danger small" asp-validation-for="DisplayName"></span></div>
+      <div class="form-check mb-3"><input class="form-check-input" asp-for="EmailNotificationsEnabled" /><label class="form-check-label" asp-for="EmailNotificationsEnabled">Send me email notifications (security emails are always sent)</label></div>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </form></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-body">
+    <h2 class="h5">Change password</h2>
+    <form method="post" action="/account/settings/password" novalidate>
+  @Html.AntiForgeryToken()
+      <div class="mb-3"><label class="form-label" for="cp">Current password</label><div class="input-group"><input id="cp" name="CurrentPassword" type="password" class="form-control" autocomplete="current-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+      <div class="mb-3"><label class="form-label" for="np">New password (10+ characters)</label><div class="input-group"><input id="np" name="NewPassword" type="password" class="form-control" autocomplete="new-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+      <div class="mb-3"><label class="form-label" for="cn">Confirm new password</label><div class="input-group"><input id="cn" name="ConfirmNewPassword" type="password" class="form-control" autocomplete="new-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+      <button class="btn btn-primary" type="submit">Change password</button>
+    </form></div></div></div>
+</div>

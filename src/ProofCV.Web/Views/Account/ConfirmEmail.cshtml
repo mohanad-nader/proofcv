@@ -1,0 +1,6 @@
+@model bool
+@{ ViewData["Title"] = "Confirm email"; }
+<div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+@if (Model) { <div class="alert alert-success">Your email is confirmed. You can <a href="/account/login">sign in</a> now.</div> }
+else { <div class="alert alert-danger">This confirmation link is invalid or expired. <a href="/account/resend-confirmation">Send a new one</a>.</div> }
+</div></div>

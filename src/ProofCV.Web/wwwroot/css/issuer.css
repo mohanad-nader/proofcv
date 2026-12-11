@@ -1,0 +1,14 @@
+/* issuer, certificate and connection pages */
+.pcv-cert { border: 6px double var(--pcv-accent, #9a3836); padding: 2.5rem; text-align: center; background: #fff; color: #1f2937; max-width: 880px; margin: 0 auto; }
+.pcv-cert h2 { color: var(--pcv-accent, #9a3836); font-size: 2rem; }
+.pcv-cert .pcv-cert-body { font-size: 1.15rem; margin: 1.5rem 0; white-space: pre-line; }
+.pcv-cert .pcv-cert-meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2rem; font-size: .9rem; text-align: left; }
+.pcv-cert img.pcv-cert-logo { max-height: 70px; margin-bottom: 1rem; }
+.pcv-state-Valid { color: #166534; } .pcv-state-Expired { color: #a16207; } .pcv-state-Revoked { color: #b91c1c; } .pcv-state-OrganizationSuspended { color: #a16207; }
+.pcv-countdown { font-variant-numeric: tabular-nums; font-weight: 600; }
+@media print {
+    @page { size: A4; margin: 15mm; }
+    body * { visibility: hidden; }
+    .pcv-cert, .pcv-cert * { visibility: visible; }
+    .pcv-cert { position: absolute; left: 0; top: 0; width: 100%; border-width: 6px; }
+}

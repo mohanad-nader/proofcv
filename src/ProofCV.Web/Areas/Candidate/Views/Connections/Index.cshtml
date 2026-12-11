@@ -1,0 +1,68 @@
+@using ProofCV.Domain.Enums
+@using ProofCV.Application.Integrations
+@model ProofCV.Web.Areas.Candidate.Models.Connections.IndexVm
+@{
+    Layout = "_DashboardLayout"; ViewData["Title"] = "Connections";
+    var gh = Model.Accounts.FirstOrDefault(a => a.Provider == ExternalProvider.GitHub);
+    var cf = Model.Accounts.FirstOrDefault(a => a.Provider == ExternalProvider.Codeforces);
+    var snap = cf is { Status: LinkStatus.Linked } ? ExternalSnapshots.ParseCodeforces(cf.SnapshotJson) : null;
+}
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+@section Scripts { <script src="~/js/issuer.js" asp-append-version="true"></script> }
+<h1 class="h4 mb-3">Connections</h1>
+<p class="text-muted">Connected accounts let ProofCV read public data about you. Connecting proves you control the account. It does not prove overall skill.</p>
+<div class="row g-4">
+    <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+        <h2 class="h5"><i class="bi bi-github"></i> GitHub</h2>
+        @if (gh is { Status: LinkStatus.Linked })
+        {
+            <p class="mb-1">Connected as <a href="@gh.ProfileUrl" rel="noopener noreferrer">@gh.Handle</a></p>
+            <p class="text-muted small">Last sync: @(gh.LastSyncAt?.ToString("d MMM yyyy HH:mm") ?? "not yet")</p>
+            <form method="post" asp-action="Visibility" asp-route-provider="github" class="form-check form-switch mb-2">
+                <input type="hidden" name="isPublic" value="@((!gh.IsPublic).ToString().ToLowerInvariant())" />
+                <button class="btn btn-sm btn-outline-secondary" type="submit">@(gh.IsPublic ? "Hide from public profile" : "Show on public profile")</button>
+            </form>
+            <form method="post" asp-action="Unlink" asp-route-provider="github"><button class="btn btn-sm btn-outline-danger" type="submit">Disconnect</button></form>
+        }
+        else if (!Model.GitHubConfigured) { <p class="text-muted mb-0">GitHub linking is not configured.</p> }
+        else
+        {
+            <p class="text-muted">Sign in to GitHub to connect. ProofCV asks only for read access to your public profile and does not store the GitHub token.</p>
+            <form method="post" asp-action="GitHubStart"><button class="btn btn-dark" type="submit">Connect GitHub</button></form>
+        }
+    </div></div></div>
+
+    <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+        <h2 class="h5"><i class="bi bi-code-slash"></i> Codeforces</h2>
+        @if (cf is { Status: LinkStatus.Linked })
+        {
+            <p class="mb-1">Connected as <a href="@cf.ProfileUrl" rel="noopener noreferrer">@cf.Handle</a></p>
+            @if (snap is not null) { <p class="mb-1">Rating @(snap.Rating?.ToString() ?? "unrated") (max @(snap.MaxRating?.ToString() ?? "none"), @(snap.Rank ?? "no rank"))</p> }
+            <p class="text-muted small">Last sync: @(cf.LastSyncAt?.ToString("d MMM yyyy HH:mm") ?? "not yet")</p>
+            <form method="post" asp-action="Visibility" asp-route-provider="codeforces" class="mb-2">
+                <input type="hidden" name="isPublic" value="@((!cf.IsPublic).ToString().ToLowerInvariant())" />
+                <button class="btn btn-sm btn-outline-secondary" type="submit">@(cf.IsPublic ? "Hide from public profile" : "Show on public profile")</button>
+            </form>
+            <form method="post" asp-action="Unlink" asp-route-provider="codeforces"><button class="btn btn-sm btn-outline-danger" type="submit">Disconnect</button></form>
+        }
+        else if (Model.ChallengeHandle is not null)
+        {
+            <p>Prove you control <strong>@Model.ChallengeHandle</strong>:</p>
+            <ol>
+                <li>Open the problem while logged in as <strong>@Model.ChallengeHandle</strong>. <a class="btn btn-sm btn-outline-primary" href="@Model.ChallengeProblemUrl" target="_blank" rel="noopener noreferrer">Open problem @Model.ChallengeProblem</a></li>
+                <li>Submit a solution that does not compile (a file containing only <code>pcv</code>, language C++).</li>
+                <li>Wait for the verdict Compilation error, then press Verify.</li>
+            </ol>
+            <p>Time left: <span class="pcv-countdown" data-countdown-end="@Model.ChallengeEndsAt?.ToString("O")"></span></p>
+            <form method="post" asp-action="CodeforcesConfirm"><button class="btn btn-primary" type="submit">Verify</button></form>
+        }
+        else
+        {
+            <form method="post" asp-action="CodeforcesBegin">
+                <label for="Handle" class="form-label">Codeforces handle</label>
+                <div class="input-group"><input id="Handle" name="Handle" class="form-control" maxlength="24" required /><button class="btn btn-primary" type="submit">Start</button></div>
+            </form>
+        }
+        @if (cf is { Status: LinkStatus.Error }) { <p class="text-danger small mt-2">@cf.Handle could not be refreshed. Disconnect and connect again if the handle changed.</p> }
+    </div></div></div>
+</div>

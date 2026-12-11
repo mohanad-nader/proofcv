@@ -1,0 +1,13 @@
+@{ var path = Context.Request.Path.Value?.TrimEnd('/') ?? ""; bool Active(string h) => h.Length > 10 ? path.StartsWith(h, StringComparison.OrdinalIgnoreCase) : path.Equals(h, StringComparison.OrdinalIgnoreCase); }
+<ul class="nav flex-column">
+  <li class="nav-item"><a class="nav-link @(Active("/admin") ? "active" : "")" href="/admin"><i class="bi bi-speedometer2 me-2"></i>Overview</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/users") ? "active" : "")" href="/admin/users"><i class="bi bi-people me-2"></i>Users</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/disputes") ? "active" : "")" href="/admin/disputes"><i class="bi bi-flag me-2"></i>Disputes</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/issuers") ? "active" : "")" href="/admin/issuers"><i class="bi bi-building-check me-2"></i>Issuer applications</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/score-weights") ? "active" : "")" href="/admin/score-weights"><i class="bi bi-sliders me-2"></i>Score weights</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/providers") ? "active" : "")" href="/admin/providers"><i class="bi bi-link-45deg me-2"></i>Certificate providers</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/email-domains") ? "active" : "")" href="/admin/email-domains"><i class="bi bi-at me-2"></i>Email domains</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/policies") ? "active" : "")" href="/admin/policies"><i class="bi bi-gear me-2"></i>Policies</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/audit") ? "active" : "")" href="/admin/audit"><i class="bi bi-journal-text me-2"></i>Audit log</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/admin/health") ? "active" : "")" href="/admin/health"><i class="bi bi-heart-pulse me-2"></i>Health</a></li>
+</ul>

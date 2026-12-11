@@ -1,0 +1,21 @@
+@model ProofCV.Application.Platform.AdminOverview
+@{ ViewData["Title"] = "Admin overview"; }
+<h1 class="h3 mb-3">Overview</h1>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted small">Pending issuer applications</div><div class="fs-2">@Model.PendingIssuers</div><a href="/admin/issuers">Review</a></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted small">Open disputes</div><div class="fs-2">@Model.OpenDisputes</div><a href="/admin/disputes?status=Open">Review</a></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted small">Emails pending / failed</div><div class="fs-2">@(Model.EmailByStatus.GetValueOrDefault(EmailStatus.Pending)) / @(Model.EmailByStatus.GetValueOrDefault(EmailStatus.Failed))</div><a href="/admin/health">Health</a></div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted small">Claims</div><div class="fs-2">@Model.ClaimsByStatus.Values.Sum()</div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="card"><div class="card-header">Users by role</div><ul class="list-group list-group-flush">
+    @foreach (var r in Model.UsersByRole.OrderBy(x => x.Key)) { <li class="list-group-item d-flex justify-content-between">@r.Key <span class="badge bg-secondary">@r.Value</span></li> }
+  </ul></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-header">Claims by status</div><ul class="list-group list-group-flush">
+    @foreach (var r in Model.ClaimsByStatus.OrderBy(x => x.Key)) { <li class="list-group-item d-flex justify-content-between">@VerificationLabels.Describe(r.Key) <span class="badge bg-secondary">@r.Value</span></li> }
+  </ul></div></div>
+</div>
+<div class="card"><div class="card-header">Latest audit events</div><div class="table-responsive"><table class="table table-sm mb-0">
+  <thead><tr><th>When (UTC)</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead><tbody>
+  @foreach (var a in Model.RecentAudit) { <tr><td>@a.OccurredAt.ToString("yyyy-MM-dd HH:mm")</td><td dir="ltr">@a.ActorEmail</td><td>@a.Action</td><td>@a.TargetType @a.TargetId</td></tr> }
+</tbody></table></div></div>

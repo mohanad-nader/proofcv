@@ -1,0 +1,11 @@
+@model int
+<div class="dropdown" data-notification-bell>
+  <button class="btn btn-sm btn-outline-light position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+    <i class="bi bi-bell"></i>
+    <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle @(Model == 0 ? "d-none" : "")" data-bell-count>@(Model > 9 ? "9+" : Model.ToString())</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end p-0 pcv-bell-menu">
+    <div class="list-group list-group-flush" data-bell-list><div class="list-group-item text-muted small">Loading...</div></div>
+    <a class="dropdown-item text-center small py-2" href="/notifications">See all notifications</a>
+  </div>
+</div>

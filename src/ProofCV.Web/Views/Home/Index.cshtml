@@ -1,0 +1,55 @@
+@model LandingVm
+@{ ViewData["Title"] = "ProofCV | CVs that show their evidence"; }
+@section Styles { <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" /> }
+
+<section class="hero">
+    <div class="container">
+        <h1>CVs that show their evidence</h1>
+        <p class="lead">ProofCV lets candidates attach checks to what they claim, and lets readers see exactly what was checked and what was not.</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-light btn-lg" href="/account/register">Create a candidate account</a>
+            <a class="btn btn-outline-light btn-lg" href="/how-verification-works">How verification works</a>
+            @if (Model.HasDemo) { <a class="btn btn-outline-light btn-lg" href="/p/@Model.DemoSlug">See a sample profile</a> }
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="h3 mb-4">Three steps</h2>
+    <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">1. Add claims</h3><p>Education, training, jobs, projects, skills and achievements, each with optional evidence.</p></div></div>
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">2. Verify</h3><p>Link checks, email checks, referees, linked accounts and approved issuers. Each check is recorded with its limits.</p></div></div>
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">3. Share</h3><p>Publish an opt-in profile or export a PDF with a QR code that opens the live status.</p></div></div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <h2 class="h3 mb-3">The six verification levels</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Level</th><th>What it means</th></tr></thead>
+            <tbody>
+            @foreach (var l in new[] { VerificationLevel.IssuerVerified, VerificationLevel.AccountApiVerified, VerificationLevel.RefereeConfirmed, VerificationLevel.EmailVerified, VerificationLevel.LinkChecked, VerificationLevel.SelfClaimed })
+            {
+                <tr><td class="@VerificationLabels.CssClass(l)"><i class="bi bi-@VerificationLabels.Icon(l)" aria-hidden="true"></i> @VerificationLabels.DisplayName(l)</td><td>@VerificationLabels.Limitation(l)</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">Candidates</h3><p>Build a verified CV and decide what becomes public.</p><a href="/account/register">Register</a></div></div>
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">Issuers</h3><p>Schools and training providers can apply to issue verifiable credentials.</p><a href="/issuer/apply">Apply as an issuer</a></div></div>
+        <div class="col-md-4"><div class="card h-100 card-body"><h3 class="h5">Recruiters</h3><p>Search by verified skills and contact candidates with their consent.</p><a href="/account/register">Register</a></div></div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <h2 class="h3 mb-3">Honest limits</h2>
+    <details class="faq"><summary>Does a verified badge mean the person is good at the job?</summary><p>No. A badge says what was checked, for example that an email address was controlled or an issuer recorded a credential. It does not measure skill or quality.</p></details>
+    <details class="faq"><summary>Can a referee be wrong?</summary><p>Yes. A referee confirmation means a person answered an invitation. The platform cannot guarantee that person's honesty or authority.</p></details>
+    <details class="faq"><summary>Is my profile public by default?</summary><p>No. Profiles, claims and linked accounts are private until you choose to publish them.</p></details>
+    <details class="faq"><summary>What is the trust score?</summary><p>A summary of how many claims have independent checks. It is not a measure of candidate quality. <a href="/how-verification-works">See the formula</a>.</p></details>
+</section>

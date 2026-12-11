@@ -1,0 +1,12 @@
+@model IReadOnlyList<RefereeRequestVm>
+@{ ViewData["Title"] = "Referee requests"; }
+<h1 class="h3 mb-3">Referee requests</h1>
+@if (Model.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "people", title = "No requests yet", text = "Open a claim and choose Referee to ask someone to confirm it." }) }
+else { <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Claim</th><th>Referee</th><th>State</th><th>Expires (UTC)</th><th></th></tr></thead><tbody>
+@foreach (var r in Model) { <tr><td><a href="/candidate/claims/@r.ClaimId" dir="auto">@r.ClaimTitle</a></td><td dir="auto">@r.RefereeName <span class="text-muted" dir="ltr">@r.MaskedEmail</span></td><td>@r.State</td><td>@r.ExpiresAt.ToString("yyyy-MM-dd HH:mm")</td>
+  <td class="text-nowrap">@if (r.State == RefereeResponse.Pending) {
+    <form method="post" action="/candidate/referees/@r.Id/resend" class="d-inline">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-primary" @(r.ReminderCount >= 2 ? "disabled" : "")>Resend</button></form>
+    <form method="post" action="/candidate/referees/@r.Id/cancel" class="d-inline">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Cancel</button></form> }</td></tr> }
+</tbody></table></div> }

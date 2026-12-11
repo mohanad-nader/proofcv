@@ -1,0 +1,10 @@
+@model (int Page, int PageSize, int Total, string Action, string? Q, string? State)
+@{ var pages = (int)Math.Ceiling(Model.Total / (double)Math.Max(1, Model.PageSize)); }
+@if (pages > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Pages">
+        <a class="btn btn-sm btn-outline-secondary @(Model.Page <= 1 ? "disabled" : "")" asp-action="@Model.Action" asp-route-page="@(Model.Page - 1)" asp-route-q="@Model.Q" asp-route-state="@Model.State">Previous</a>
+        <span class="text-muted small">Page @Model.Page of @pages</span>
+        <a class="btn btn-sm btn-outline-secondary @(Model.Page >= pages ? "disabled" : "")" asp-action="@Model.Action" asp-route-page="@(Model.Page + 1)" asp-route-q="@Model.Q" asp-route-state="@Model.State">Next</a>
+    </nav>
+}

@@ -1,0 +1,16 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "bootstrap@5.3.3",
+      "destination": "src/ProofCV.Web/wwwroot/lib/bootstrap/",
+      "files": ["css/bootstrap.min.css", "js/bootstrap.bundle.min.js"]
+    },
+    {
+      "library": "bootstrap-icons@1.11.3",
+      "destination": "src/ProofCV.Web/wwwroot/lib/bootstrap-icons/",
+      "files": ["font/bootstrap-icons.min.css", "font/fonts/bootstrap-icons.woff", "font/fonts/bootstrap-icons.woff2"]
+    }
+  ]
+}

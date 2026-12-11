@@ -1,0 +1,16 @@
+@model CompanyVm
+@{ ViewData["Title"] = "Company profile"; }
+<h1 class="h3">Company profile</h1>
+<form method="post" asp-action="Save" class="card card-body" style="max-width:640px">
+    <label class="form-label" for="CompanyName">Company name</label>
+    <input id="CompanyName" name="CompanyName" value="@Model.CompanyName" required minlength="2" maxlength="200" class="form-control mb-1" />
+    <span asp-validation-for="CompanyName" class="text-danger small"></span>
+    <label class="form-label mt-2" for="CompanyWebsite">Website</label>
+    <input id="CompanyWebsite" name="CompanyWebsite" value="@Model.CompanyWebsite" type="url" maxlength="300" class="form-control mb-1" />
+    <span asp-validation-for="CompanyWebsite" class="text-danger small"></span>
+    <label class="form-label mt-2" for="JobTitle">Your job title</label>
+    <input id="JobTitle" name="JobTitle" value="@Model.JobTitle" maxlength="120" class="form-control mb-2" />
+    <label class="form-label" for="About">About the company</label>
+    <textarea id="About" name="About" maxlength="1000" rows="4" class="form-control mb-3">@Model.About</textarea>
+    <div><button class="btn btn-primary">Save</button></div>
+</form>

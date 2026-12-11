@@ -1,0 +1,16 @@
+@model ProofCV.Web.Areas.Issuer.Models.Templates.EditVm
+@{ ViewData["Title"] = Model.Id is null ? "New template" : "Edit template"; }
+<h1 class="h4">@ViewData["Title"]</h1>
+<form method="post" class="card card-body" style="max-width:720px">
+  @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" dir="auto" /><span asp-validation-for="Name" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="TitleText" class="form-label">Credential title</label><input asp-for="TitleText" class="form-control" dir="auto" /><span asp-validation-for="TitleText" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="BodyText" class="form-label">Body text</label><textarea asp-for="BodyText" class="form-control" rows="4" dir="auto"></textarea>
+        <div class="form-text">Placeholders: <code>{{RecipientName}}</code> <code>{{IssueDate}}</code> <code>{{CertificateTitle}}</code> <code>{{OrganizationName}}</code></div><span asp-validation-for="BodyText" class="text-danger"></span></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="ValidityMonths" class="form-label">Valid for (months, optional)</label><input asp-for="ValidityMonths" class="form-control" /><span asp-validation-for="ValidityMonths" class="text-danger"></span></div>
+        <div class="col-md-6 mb-3"><label asp-for="AccentColor" class="form-label">Accent color</label><input asp-for="AccentColor" class="form-control" /><span asp-validation-for="AccentColor" class="text-danger"></span></div>
+    </div>
+    <div><button class="btn btn-primary" type="submit">Save</button> <a class="btn btn-link" asp-action="Index">Cancel</a></div>
+</form>

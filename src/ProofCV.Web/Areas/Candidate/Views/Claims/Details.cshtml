@@ -1,0 +1,86 @@
+@model ClaimDetail
+@{ ViewData["Title"] = Model.Title; var id = Model.Id; }
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div><h1 class="h3 mb-1" dir="auto">@Model.Title</h1><div class="text-muted" dir="auto">@Model.Type.DisplayName@(string.IsNullOrEmpty(Model.Organization) ? "" : " · " + Model.Organization)</div>
+    <div class="mt-2">@await Component.InvokeAsync("VerificationBadge", new { level = Model.Level, status = Model.Status }) @if (Model.ExpiresAt is not null && Model.Status == ClaimStatus.Verified) { <span class="small text-muted ms-2">valid until @Model.ExpiresAt.Value.ToString("d MMM yyyy")</span> }</div></div>
+  <div class="d-flex gap-2"><a class="btn btn-outline-primary" href="/candidate/claims/@id/edit">Edit</a>
+    <form method="post" action="/candidate/claims/@id/archive">
+  @Html.AntiForgeryToken()<input type="hidden" name="archived" value="@((!Model.IsArchived).ToString().ToLowerInvariant())" /><button class="btn btn-outline-secondary">@(Model.IsArchived ? "Restore" : "Archive")</button></form></div>
+</div>
+<div class="alert alert-light border"><strong>What this check means.</strong> @Model.LimitationText</div>
+@if (!string.IsNullOrWhiteSpace(Model.Description)) { <p dir="auto">@Model.Description</p> }
+@if (Model.Skills.Count > 0) { <p>@foreach (var s in Model.Skills) { <span class="badge text-bg-light border me-1" dir="auto">@s</span> }</p> }
+
+<ul class="nav nav-tabs mb-3" role="tablist">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#verification" role="tab">Verification</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#evidence" role="tab">Evidence (@Model.Evidence.Count)</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#visibility" role="tab">Visibility</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#dispute" role="tab">Report a problem</a></li>
+</ul>
+<div class="tab-content">
+<div class="tab-pane fade show active" id="verification" role="tabpanel">
+  @if (Model.Status != ClaimStatus.SelfClaimed || Model.History.Count > 0) {}
+  <div class="row g-3 mb-4">
+  @foreach (var m in Model.AvailableMethods) {
+    <div class="col-lg-6"><form method="post" action="/candidate/claims/@id/verify" class="card card-body h-100">
+  @Html.AntiForgeryToken()
+      <input type="hidden" name="Method" value="@m" />
+      @switch (m) {
+        case VerificationMethod.LinkCheck: <h2 class="h6">Link check</h2><p class="small text-muted">Checks that a certificate or project link is reachable on a recognised provider.</p>
+          <input class="form-control mb-2" type="url" name="Url" placeholder="https://..." value="@(Model.Data.GetValueOrDefault("certificateUrl") ?? Model.Data.GetValueOrDefault("repoUrl") ?? Model.Data.GetValueOrDefault("url") ?? Model.Data.GetValueOrDefault("courseUrl"))" aria-label="Link" dir="ltr" /> break;
+        case VerificationMethod.Email: <h2 class="h6">Email check</h2><p class="small text-muted">We send a link to an address you control at the institution or employer.</p>
+          <input class="form-control mb-2" type="email" name="Email" placeholder="you@organisation.com" aria-label="Email address" dir="ltr" /> break;
+        case VerificationMethod.Referee: <h2 class="h6">Referee</h2><p class="small text-muted">A person who knows this first-hand confirms it. They do not need an account.</p>
+          <input class="form-control mb-2" name="RefereeName" placeholder="Referee name" maxlength="120" aria-label="Referee name" /><input class="form-control mb-2" type="email" name="RefereeEmail" placeholder="Referee email" aria-label="Referee email" dir="ltr" /> break;
+        case VerificationMethod.ExternalApi: <h2 class="h6">Linked account</h2><p class="small text-muted">Uses a connected GitHub or Codeforces account. Manage connections first.</p>
+          <input class="form-control mb-2" name="ExternalHandle" placeholder="Handle (Codeforces)" aria-label="Handle" dir="ltr" /><input class="form-control mb-2" name="RepoFullName" placeholder="owner/repository (GitHub)" aria-label="Repository" dir="ltr" /><a class="small" href="/candidate/connections">Manage connections</a> break;
+        case VerificationMethod.IssuerRecord: <h2 class="h6">Issuer credential</h2><p class="small text-muted">Match a credential issued on ProofCV.</p>
+          <input class="form-control mb-2" name="CertificatePublicId" placeholder="PCV-XXXX-XXXX-XXXX-XXXX" aria-label="Credential id" dir="ltr" /><a class="small" href="/candidate/certificates">My credentials</a> break;
+      }
+      <button class="btn btn-primary mt-auto" type="submit">Start</button></form></div> }
+  @if (Model.AvailableMethods.Count == 0) { <div class="col-12 text-muted">No checks can be started right now. Wait for pending checks to finish.</div> }
+  </div>
+  <h2 class="h5">History</h2>
+  @if (Model.History.Count == 0) { <p class="text-muted">No checks yet. This claim is self-claimed.</p> }
+  else { <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Started (UTC)</th><th>Method</th><th>Result</th><th>Level</th><th>By</th><th>Note</th></tr></thead><tbody>
+    @foreach (var a in Model.History) { <tr><td>@a.StartedAt.ToString("yyyy-MM-dd HH:mm")</td><td>@a.Method</td><td>@a.Outcome</td><td>@(a.Level is null ? "-" : VerificationLabels.DisplayName(a.Level.Value))</td><td dir="auto">@a.Verifier</td><td dir="auto">@a.Note</td></tr> }
+  </tbody></table></div> }
+  @if (Model.Referees.Count > 0) { <h2 class="h5 mt-4">Referee requests</h2><ul class="list-group">@foreach (var r in Model.Referees) { <li class="list-group-item d-flex justify-content-between"><span dir="auto">@r.RefereeName <span class="text-muted" dir="ltr">(@r.MaskedEmail)</span></span><span>@r.State</span></li> }</ul> }
+</div>
+
+<div class="tab-pane fade" id="evidence" role="tabpanel">
+  @if (Model.Evidence.Count == 0) { <p class="text-muted">No evidence yet.</p> }
+  else { <ul class="list-group mb-3">
+    @foreach (var e in Model.Evidence) { <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+      <div dir="auto">@if (e.Kind == EvidenceKind.File) { <i class="bi bi-file-earmark"></i> <a href="/evidence/@e.Id">@e.Label</a> <span class="small text-muted">(@e.FileName, @(((e.SizeBytes ?? 0) / 1024)) KB, private)</span> } else { <i class="bi bi-link-45deg"></i> <a href="@e.Url" rel="noopener noreferrer nofollow" target="_blank">@e.Label</a> <span class="small text-muted">@(e.IsPublic ? "public" : "private")</span> }</div>
+      <div class="d-flex gap-1">
+        @if (e.Kind != EvidenceKind.File) { <form method="post" action="/candidate/claims/@id/evidence/@e.Id/visibility">
+  @Html.AntiForgeryToken()<input type="hidden" name="isPublic" value="@((!e.IsPublic).ToString().ToLowerInvariant())" /><button class="btn btn-sm btn-outline-secondary">@(e.IsPublic ? "Make private" : "Make public")</button></form> }
+        <form method="post" action="/candidate/claims/@id/evidence/@e.Id/remove">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Remove</button></form></div></li> }
+  </ul> }
+  <div class="row g-3">
+    <div class="col-lg-6"><form method="post" action="/candidate/claims/@id/evidence/file" enctype="multipart/form-data" class="card card-body">
+  @Html.AntiForgeryToken()<h2 class="h6">Upload a file</h2><p class="small text-muted">PDF, PNG or JPG. Files stay private to you and administrators.</p>
+      <input class="form-control mb-2" name="label" placeholder="Label" maxlength="200" required aria-label="Label" /><input class="form-control mb-2" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required aria-label="File" /><button class="btn btn-outline-primary">Upload</button></form></div>
+    <div class="col-lg-6"><form method="post" action="/candidate/claims/@id/evidence/url" class="card card-body">
+  @Html.AntiForgeryToken()<h2 class="h6">Add a link</h2>
+      <input class="form-control mb-2" name="Label" placeholder="Label" maxlength="200" required aria-label="Label" /><input class="form-control mb-2" type="url" name="Url" placeholder="https://..." required aria-label="Link" dir="ltr" />
+      <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="IsPublic" value="true" id="ev-pub" /><label class="form-check-label" for="ev-pub">Show on my public profile</label></div><button class="btn btn-outline-primary">Add link</button></form></div>
+  </div>
+</div>
+
+<div class="tab-pane fade" id="visibility" role="tabpanel">
+  <form method="post" action="/candidate/claims/@id/visibility" class="card card-body" style="max-width:520px">
+  @Html.AntiForgeryToken()
+    <p>@(Model.IsPublic ? "This claim is shown on your public profile." : "This claim is private. Only you can see it.") Only claims you make public appear to recruiters and visitors.</p>
+    <input type="hidden" name="isPublic" value="@((!Model.IsPublic).ToString().ToLowerInvariant())" /><button class="btn @(Model.IsPublic ? "btn-outline-secondary" : "btn-primary")">@(Model.IsPublic ? "Make private" : "Make public")</button></form>
+</div>
+
+<div class="tab-pane fade" id="dispute" role="tabpanel">
+  <form method="post" action="/candidate/claims/@id/dispute" class="card card-body" style="max-width:620px">
+  @Html.AntiForgeryToken()<p>Think a result on this claim is wrong? Tell the administrators.</p>
+    <textarea class="form-control mb-2" name="Reason" rows="4" minlength="10" maxlength="2000" required aria-label="What is wrong?" dir="auto"></textarea><button class="btn btn-outline-danger">Send report</button></form>
+</div>
+</div>
+@section Scripts { <script src="~/js/claims.js" asp-append-version="true"></script> }

@@ -1,0 +1,49 @@
+@{
+  var seg = Context.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant();
+  var sidebar = seg is "candidate" or "issuer" or "recruiter" or "admin" ? seg : null;
+}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head><partial name="_Head" />@await RenderSectionAsync("Styles", required: false)</head>
+<body class="pcv-dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="pcv-sidebar" aria-label="Main navigation">
+    <a class="pcv-brand" href="/workspace"><span class="pcv-brand-mark"><i class="bi bi-shield-check"></i></span><span>Proof<span>CV</span></span></a>
+    <div class="pcv-sidebar-caption">WORKSPACE</div>
+    <nav class="pcv-sidebar-nav">
+      @switch (sidebar)
+      {
+        case "candidate": <partial name="_SidebarCandidate" /> break;
+        case "issuer": <partial name="_SidebarIssuer" /> break;
+        case "recruiter": <partial name="_SidebarRecruiter" /> break;
+        case "admin": <partial name="_SidebarAdmin" /> break;
+      }
+    </nav>
+    <div class="pcv-sidebar-bottom">
+      <a class="pcv-account-link" href="/account/settings"><span class="pcv-avatar"><i class="bi bi-person"></i></span><span class="pcv-account-copy"><strong>@(User.Identity?.Name ?? "Account")</strong><small>Account settings</small></span><i class="bi bi-chevron-right ms-auto"></i></a>
+      <form method="post" action="/account/logout">
+  @Html.AntiForgeryToken()<button class="pcv-logout" type="submit"><i class="bi bi-box-arrow-left"></i> Sign out</button></form>
+    </div>
+  </aside>
+  <div class="pcv-main-shell">
+    <header class="pcv-topbar" role="banner">
+      <div class="pcv-topbar-context"><span class="pcv-context-dot"></span><span>ProofCV workspace</span></div>
+      <div class="pcv-topbar-actions">
+        @await RenderSectionAsync("PageActions", required: false)
+        @await Component.InvokeAsync("NotificationBell")
+        @await Component.InvokeAsync("WorkspaceSwitcher")
+        <button type="button" class="pcv-theme-toggle" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="pcv-theme-track"><i class="bi bi-sun-fill pcv-theme-sun"></i><i class="bi bi-moon-stars-fill pcv-theme-moon"></i><span class="pcv-theme-thumb"></span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="pcv-main-content">
+      @await Component.InvokeAsync("Flash")
+      <div class="pcv-page-enter">@RenderBody()</div>
+    </main>
+    <footer class="pcv-footer"><span>ProofCV</span><span>Evidence-led professional profiles</span></footer>
+  </div>
+  <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

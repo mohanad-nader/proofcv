@@ -1,0 +1,269 @@
+erDiagram
+    ApplicationUser ||--o{ UserRole : "has role"
+    Role ||--o{ UserRole : "assigned"
+    ApplicationUser ||--o| Profile : "owns"
+    Profile ||--o{ Claim : "owns"
+    ClaimType ||--o{ Claim : "categorizes"
+    Claim ||--o{ Evidence : "supported by"
+    Claim ||--o{ VerificationAttempt : "checked by"
+    Evidence |o--o{ VerificationAttempt : "used in"
+    Certificate |o--o{ VerificationAttempt : "proves"
+    RefereeRequest |o--o{ VerificationAttempt : "result of"
+    Claim ||--o{ RefereeRequest : "confirmed by"
+    Organization ||--o{ OrganizationMember : "has"
+    ApplicationUser ||--o{ OrganizationMember : "member of"
+    ApplicationUser |o--o{ Organization : "reviews"
+    Organization ||--o{ CertificateTemplate : "defines"
+    CertificateTemplate ||--o{ Certificate : "formats"
+    Organization ||--o{ Certificate : "issues"
+    ApplicationUser |o--o{ Certificate : "receives"
+    ApplicationUser |o--o{ Certificate : "revokes"
+    ApplicationUser ||--o{ ExternalAccount : "links"
+    ApplicationUser ||--o{ SavedCandidate : "saves"
+    Profile ||--o{ SavedCandidate : "saved as"
+    ApplicationUser ||--o{ ContactRequest : "sends"
+    Profile ||--o{ ContactRequest : "receives"
+    ApplicationUser ||--o{ Notification : "receives"
+    ApplicationUser |o--o{ AuditLogEntry : "acts"
+    ApplicationUser ||--o{ VerificationPolicy : "updates"
+    Claim |o--o{ Dispute : "disputed in"
+    Certificate |o--o{ Dispute : "disputed in"
+    ApplicationUser ||--o{ Dispute : "raises / resolves"
+    ContactRequest ||--o| Conversation : "opens"
+    Conversation ||--o{ ConversationParticipant : "has"
+    ApplicationUser ||--o{ ConversationParticipant : "joins"
+    Conversation ||--o{ Message : "contains"
+    ApplicationUser ||--o{ Message : "sends"
+    Message ||--o{ MessageReadState : "read as"
+    ApplicationUser ||--o{ MessageReadState : "reads"
+    ApplicationUser {
+        string Id PK
+        string Email UK
+        string UserName UK
+        string PasswordHash "nullable"
+        bool EmailConfirmed
+        string FullName
+        UserStatus Status
+        datetime2 CreatedAt
+        datetime2 LastLoginAt "nullable"
+    }
+    Role {
+        string Id PK
+        string Name UK
+    }
+    UserRole {
+        string UserId PK,FK
+        string RoleId PK,FK
+    }
+    Profile {
+        int Id PK
+        string UserId FK,UK
+        string Headline "nullable"
+        string Summary "nullable"
+        string Location "nullable"
+        string PublicSlug UK
+        bool IsPublic
+        bool ShowEmail
+        string TemplateKey
+        json SectionOrderJson "nullable"
+        decimal TrustScore "nullable"
+        datetime2 UpdatedAt
+    }
+    ClaimType {
+        int Id PK
+        string Name UK
+        ClaimCategory Category
+        string AllowedMethods
+        VerificationMethod DefaultMethod
+    }
+    Claim {
+        int Id PK
+        int ProfileId FK
+        int ClaimTypeId FK
+        string Title
+        string Organization "nullable"
+        string Description "nullable"
+        date StartDate "nullable"
+        date EndDate "nullable"
+        Visibility Visibility
+        VerificationStatus CurrentStatus
+        VerificationLevel CurrentLevel
+        bool IsArchived
+        datetime2 CreatedAt
+        datetime2 UpdatedAt
+        rowversion RowVersion
+    }
+    Evidence {
+        int Id PK
+        int ClaimId FK
+        EvidenceType Type
+        string Url "nullable"
+        string StoredFileName "nullable"
+        string OriginalFileName "nullable"
+        string ContentType "nullable"
+        bigint SizeBytes "nullable"
+        char Sha256 "nullable"
+        datetime2 UploadedAt
+    }
+    VerificationAttempt {
+        int Id PK
+        int ClaimId FK
+        int EvidenceId FK "nullable"
+        int CertificateId FK "nullable"
+        int RefereeRequestId FK "nullable"
+        VerificationMethod Method
+        VerificationLevel Level
+        VerificationStatus Status
+        string SourceName "nullable"
+        json ResultJson "nullable"
+        string ErrorMessage "nullable"
+        datetime2 StartedAt
+        datetime2 CompletedAt "nullable"
+        datetime2 ExpiresAt "nullable"
+    }
+    Organization {
+        int Id PK
+        string Name
+        string Website "nullable"
+        string ContactEmail
+        string ApprovedDomains "nullable"
+        OrgStatus Status
+        string SupportingInfo "nullable"
+        string ReviewedByUserId FK "nullable"
+        datetime2 ReviewedAt "nullable"
+        string ReviewNote "nullable"
+        datetime2 CreatedAt
+    }
+    OrganizationMember {
+        int OrganizationId PK,FK
+        string UserId PK,FK
+        OrgRole OrgRole
+    }
+    CertificateTemplate {
+        int Id PK
+        int OrganizationId FK
+        string Name
+        json LayoutJson
+        int DefaultValidityDays "nullable"
+        datetime2 CreatedAt
+    }
+    Certificate {
+        int Id PK
+        guid PublicId UK
+        int TemplateId FK
+        int OrganizationId FK
+        string RecipientEmail
+        string RecipientUserId FK "nullable"
+        string Title
+        datetime2 IssuedAt
+        datetime2 ExpiresAt "nullable"
+        CertificateStatus Status
+        datetime2 RevokedAt "nullable"
+        string RevokedByUserId FK "nullable"
+        string RevokedReason "nullable"
+        datetime2 ClaimedAt "nullable"
+        rowversion RowVersion
+    }
+    RefereeRequest {
+        int Id PK
+        int ClaimId FK
+        string RefereeEmail
+        string RefereeName "nullable"
+        char TokenHash UK
+        datetime2 ExpiresAt
+        datetime2 ConsumedAt "nullable"
+        RefereeResponseType Response "nullable"
+        string ResponseReason "nullable"
+        datetime2 RespondedAt "nullable"
+        datetime2 CreatedAt
+        rowversion RowVersion
+    }
+    ExternalAccount {
+        int Id PK
+        string UserId FK
+        string Provider
+        string ExternalUserId
+        string Handle
+        string EncryptedToken "nullable"
+        string Scopes "nullable"
+        datetime2 LinkedAt
+        datetime2 LastSyncAt "nullable"
+        string LastSyncStatus "nullable"
+    }
+    SavedCandidate {
+        int Id PK
+        string RecruiterUserId FK
+        int ProfileId FK
+        string ShortlistName "nullable"
+        string Note "nullable"
+        datetime2 CreatedAt
+    }
+    ContactRequest {
+        int Id PK
+        string RecruiterUserId FK
+        int ProfileId FK
+        string Message
+        ContactStatus Status
+        datetime2 DecidedAt "nullable"
+        datetime2 CreatedAt
+    }
+    Notification {
+        int Id PK
+        string UserId FK
+        string Type
+        string Message
+        string Channel
+        bool IsRead
+        datetime2 CreatedAt
+    }
+    AuditLogEntry {
+        bigint Id PK
+        string ActorUserId FK "nullable"
+        string Action
+        string TargetType
+        string TargetId
+        json MetadataJson "nullable"
+        string IpAddress "nullable"
+        datetime2 CreatedAt
+    }
+    VerificationPolicy {
+        int Id PK
+        VerificationLevel Level UK
+        decimal Weight
+        int ValidityDays "nullable"
+        string UpdatedByUserId FK
+        datetime2 UpdatedAt
+    }
+    Dispute {
+        int Id PK
+        int ClaimId FK "nullable"
+        int CertificateId FK "nullable"
+        string RaisedByUserId FK
+        string Reason
+        string Status
+        string ResolutionNote "nullable"
+        string ResolvedByUserId FK "nullable"
+        datetime2 CreatedAt
+        datetime2 ResolvedAt "nullable"
+    }
+    Conversation {
+        int Id PK
+        int ContactRequestId FK,UK
+        datetime2 CreatedAt
+    }
+    ConversationParticipant {
+        int ConversationId PK,FK
+        string UserId PK,FK
+    }
+    Message {
+        int Id PK
+        int ConversationId FK
+        string SenderUserId FK
+        string Body
+        datetime2 SentAt
+    }
+    MessageReadState {
+        int MessageId PK,FK
+        string UserId PK,FK
+        datetime2 ReadAt
+    }

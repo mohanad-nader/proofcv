@@ -1,0 +1,24 @@
+@model IReadOnlyList<ProofCV.Application.Issuers.TemplateView>
+@{ ViewData["Title"] = "Templates"; }
+@section PageActions { <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> New template</a> }
+<h1 class="h4 mb-3">Certificate templates</h1>
+@if (Model.Count == 0) { <p class="text-muted">No templates yet. Create one to start issuing.</p> }
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Name</th><th>Validity</th><th>State</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td dir="auto">@t.Name</td><td>@(t.ValidityMonths is null ? "No expiry" : t.ValidityMonths + " months")</td>
+                <td><span class="badge text-bg-@(t.IsActive ? "success" : "secondary")">@(t.IsActive ? "Active" : "Inactive")</span></td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Preview" asp-route-id="@t.Id">Preview</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@t.Id">Edit</a>
+                    <form method="post" asp-action="Toggle" asp-route-id="@t.Id" class="d-inline"><button class="btn btn-sm btn-outline-secondary" type="submit">@(t.IsActive ? "Deactivate" : "Activate")</button></form>
+                </td>
+            </tr>
+        }
+        </tbody></table></div>
+}

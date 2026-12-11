@@ -1,0 +1,12 @@
+@{ var path = Context.Request.Path.Value?.TrimEnd('/') ?? ""; bool Active(string h) => h.Length > 10 ? path.StartsWith(h, StringComparison.OrdinalIgnoreCase) : path.Equals(h, StringComparison.OrdinalIgnoreCase); }
+<ul class="nav flex-column">
+  <li class="nav-item"><a class="nav-link @(Active("/candidate") ? "active" : "")" href="/candidate"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/claims") ? "active" : "")" href="/candidate/claims"><i class="bi bi-list-check me-2"></i>My claims</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/referees") ? "active" : "")" href="/candidate/referees"><i class="bi bi-people me-2"></i>Referee requests</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/trust-score") ? "active" : "")" href="/candidate/trust-score"><i class="bi bi-graph-up me-2"></i>Trust score</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/certificates") ? "active" : "")" href="/candidate/certificates"><i class="bi bi-award me-2"></i>Credentials</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/connections") ? "active" : "")" href="/candidate/connections"><i class="bi bi-plug me-2"></i>Connections</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/profile") ? "active" : "")" href="/candidate/profile"><i class="bi bi-person-lines-fill me-2"></i>Public profile</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/cv") ? "active" : "")" href="/candidate/cv"><i class="bi bi-file-earmark-pdf me-2"></i>CV and PDF</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/candidate/contact-requests") ? "active" : "")" href="/candidate/contact-requests"><i class="bi bi-inbox me-2"></i>Contact requests</a></li>
+</ul>

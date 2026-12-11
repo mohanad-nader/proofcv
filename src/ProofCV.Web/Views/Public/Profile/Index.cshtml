@@ -1,0 +1,178 @@
+@model ProfilePageVm
+@using ProofCV.Application.Profiles
+@{
+    var v = Model.View;
+    ViewData["Title"] = v.DisplayName + " | ProofCV";
+    var verified = v.Claims.Where(c => c.Status == ClaimStatus.Verified).GroupBy(c => c.Level).ToDictionary(g => g.Key, g => g.Count());
+    var selfCount = v.Claims.Count(c => c.Status == ClaimStatus.SelfClaimed);
+    var keys = Model.SectionOrder.Concat(v.Claims.Select(c => c.TypeKey)).Distinct().ToList();
+    var here = "/p/" + v.Slug;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+    @if (Model.IsPreview || !v.AllowSearchEngines)
+    {
+        <meta name="robots" content="noindex,nofollow" />
+    }
+    else
+    {
+        <meta property="og:title" content="@v.DisplayName" />
+        <meta property="og:description" content="@(v.Headline ?? "Verified CV on ProofCV")" />
+        <meta property="og:url" content="@v.ProfileUrl" />
+    }
+}
+
+@if (Model.IsPreview)
+{
+    <div class="preview-banner" role="status">Preview. Visitors see nothing until you make the profile public.</div>
+}
+
+<div class="container profile-page py-4">
+    <header class="profile-header">
+        <h1 dir="auto">@v.DisplayName</h1>
+        @if (!string.IsNullOrWhiteSpace(v.Headline)) { <p class="lead" dir="auto">@v.Headline</p> }
+        <p class="text-muted">
+            @if (!string.IsNullOrWhiteSpace(v.Location)) { <span dir="auto">@v.Location</span> }
+            @if (!string.IsNullOrWhiteSpace(v.PublicEmail)) { <span> | @v.PublicEmail</span> }
+        </p>
+        @if (v.TrustScore is not null)
+        {
+            <div class="d-flex align-items-center gap-3">
+                @await Component.InvokeAsync("TrustScoreBadge", new { score = v.TrustScore.Score, band = v.TrustScore.Band })
+                <a href="/how-verification-works">How is this calculated?</a>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(v.Summary)) { <p class="mt-3" dir="auto">@v.Summary</p> }
+    </header>
+
+    @if (Model.IsRecruiter)
+    {
+        <section class="recruiter-actions card card-body mb-3">
+            <form method="post" action="/recruiter/saved/save" asp-antiforgery="true" class="row g-2 align-items-end">
+                <input type="hidden" name="CandidateId" value="@v.UserId" />
+                <input type="hidden" name="ReturnUrl" value="@here" />
+                <div class="col-sm-6"><label class="form-label" for="sl">Shortlist (optional)</label><input id="sl" name="ShortlistName" maxlength="80" class="form-control" /></div>
+                <div class="col-auto"><button class="btn btn-outline-primary">Save candidate</button></div>
+            </form>
+            <details class="mt-3">
+                <summary>Send contact request</summary>
+                <form method="post" action="/recruiter/contact-requests/send" asp-antiforgery="true" class="mt-2">
+                    <input type="hidden" name="CandidateId" value="@v.UserId" />
+                    <input type="hidden" name="ReturnUrl" value="@here" />
+                    <label class="form-label" for="cs">Subject</label><input id="cs" name="Subject" minlength="3" maxlength="150" required class="form-control mb-2" />
+                    <label class="form-label" for="cm">Message (plain text, 20 to 1500 characters)</label>
+                    <textarea id="cm" name="Message" minlength="20" maxlength="1500" required rows="4" class="form-control mb-2"></textarea>
+                    <p class="small text-muted">The candidate's email stays hidden unless they accept.</p>
+                    <button class="btn btn-primary">Send request</button>
+                </form>
+            </details>
+        </section>
+    }
+
+    <section class="glance" aria-label="Evidence at a glance">
+        <h2 class="h5">Evidence at a glance</h2>
+        <ul class="glance-list">
+            @foreach (var lvl in new[] { VerificationLevel.IssuerVerified, VerificationLevel.AccountApiVerified, VerificationLevel.RefereeConfirmed, VerificationLevel.EmailVerified, VerificationLevel.LinkChecked })
+            {
+                @if (verified.TryGetValue(lvl, out var n))
+                {
+                    <li class="@VerificationLabels.CssClass(lvl)"><i class="bi bi-@VerificationLabels.Icon(lvl)" aria-hidden="true"></i> @VerificationLabels.DisplayName(lvl): <strong>@n</strong></li>
+                }
+            }
+            <li class="glance-self">Self-claimed (not independently checked): @selfCount</li>
+        </ul>
+    </section>
+
+    @foreach (var key in keys)
+    {
+        var items = v.Claims.Where(c => c.TypeKey == key).ToList();
+        if (items.Count == 0) continue;
+        <section class="claim-section">
+            <h2 class="h4">@SectionCatalog.Title(key)</h2>
+            @foreach (var c in items)
+            {
+                var banner = ClaimBanner.For(c);
+                <article class="claim-card @(banner is null ? "" : "claim-" + banner.Kind)">
+                    @if (banner is not null) { <div class="claim-banner banner-@banner.Kind" role="note">@banner.Text</div> }
+                    <h3 class="h6" dir="auto">@c.Title</h3>
+                    <p class="text-muted small mb-1" dir="auto">
+                        @c.Organization
+                        @if (c.StartDate is not null || c.EndDate is not null || c.IsCurrent)
+                        {
+                            <span> | @(c.StartDate?.ToString("MMM yyyy") ?? "")@(c.IsCurrent ? " - Present" : c.EndDate is null ? "" : " - " + c.EndDate.Value.ToString("MMM yyyy"))</span>
+                        }
+                    </p>
+                    <div class="@(c.Status == ClaimStatus.Revoked ? "badge-revoked" : "")">
+                        @await Component.InvokeAsync("VerificationBadge", new { level = c.Level, status = c.Status })
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(c.Description)) { <p class="mt-2 mb-1" dir="auto">@c.Description</p> }
+                    <p class="limit small text-muted mb-1">@c.LimitationText</p>
+                    @if (c.Skills.Count > 0) { <p class="small mb-1">@foreach (var s in c.Skills) { <span class="skill-chip" dir="auto">@s</span> }</p> }
+                    @if (c.Evidence.Any(e => !string.IsNullOrEmpty(e.Url)))
+                    {
+                        <ul class="evidence-list small">
+                            @foreach (var e in c.Evidence.Where(e => !string.IsNullOrEmpty(e.Url)))
+                            {
+                                <li><a href="@e.Url" rel="noopener noreferrer nofollow" target="_blank" dir="auto">@e.Label</a></li>
+                            }
+                        </ul>
+                    }
+                    @if (!string.IsNullOrEmpty(c.CertificatePublicId)) { <p class="small mb-1"><a href="/verify/@c.CertificatePublicId">Check this credential with its issuer</a></p> }
+                    <details class="how-verified">
+                        <summary>How was this verified?</summary>
+                        @if (c.History.Count == 0) { <p class="small mb-0">No verification attempts yet.</p> }
+                        else
+                        {
+                            <ul class="small mb-0">
+                                @foreach (var h in c.History.OrderByDescending(h => h.At))
+                                {
+                                    <li><strong>@h.Method</strong>, @h.Outcome, @h.At.ToString("d MMM yyyy"). @h.VerifierDisplay. @h.Note</li>
+                                }
+                            </ul>
+                        }
+                    </details>
+                </article>
+            }
+        </section>
+    }
+
+    @if (v.Accounts.Count > 0)
+    {
+        <section class="claim-section">
+            <h2 class="h4">Linked accounts</h2>
+            @foreach (var a in v.Accounts)
+            {
+                <article class="claim-card">
+                    <h3 class="h6">@a.Provider: <a href="@a.ProfileUrl" rel="noopener noreferrer nofollow" target="_blank">@a.Handle</a></h3>
+                    <p class="small mb-1">Account control confirmed@(a.LastSyncAt is null ? "" : ". Last read " + a.LastSyncAt.Value.ToString("d MMM yyyy")).</p>
+                    @{ var summary = ProfilePageVm.AccountSummary(a); }
+                    @if (summary.Length > 0) { <p class="small text-muted mb-0">@summary</p> }
+                </article>
+            }
+        </section>
+    }
+
+    <footer class="profile-footer small text-muted mt-4">
+        <p>Status shown as of @v.AsOf.ToString("d MMM yyyy HH:mm") UTC. Verification explains what was checked, not how good the person is.</p>
+        @if (!Model.IsPreview && Model.IsSignedIn && !Model.IsOwner)
+        {
+            <details>
+                <summary>Report this profile</summary>
+                <form method="post" action="@here/report" asp-antiforgery="true" class="mt-2">
+                    <label class="form-label" for="rr">What is wrong?</label>
+                    <textarea id="rr" name="reason" minlength="10" maxlength="2000" required rows="3" class="form-control mb-2"></textarea>
+                    @if (v.Claims.Count > 0)
+                    {
+                        <label class="form-label" for="rc">About one claim (optional)</label>
+                        <select id="rc" name="claimId" class="form-select mb-2">
+                            <option value="">The whole profile</option>
+                            @foreach (var c in v.Claims) { <option value="@c.ClaimId">@c.Title</option> }
+                        </select>
+                    }
+                    <button class="btn btn-outline-danger btn-sm">Send report</button>
+                </form>
+            </details>
+        }
+        else if (!Model.IsSignedIn) { <p><a href="/account/login?returnUrl=@Uri.EscapeDataString(here)">Sign in</a> to report this profile.</p> }
+    </footer>
+</div>

@@ -1,0 +1,82 @@
+@model ProfileVm
+@{
+    ViewData["Title"] = "My public profile";
+    var p = Model.Profile;
+}
+@section Styles { <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" /> }
+@section Scripts { <script src="~/js/profile.js" asp-append-version="true"></script> }
+
+<h1 class="h3">Public profile</h1>
+<p class="text-muted">Status: <strong>@(p.IsPublic ? "Public" : "Private")</strong>. Public address: <code>@Model.ProfileUrl</code></p>
+
+<div class="d-flex gap-2 mb-3 flex-wrap">
+    <a class="btn btn-outline-secondary" href="/p/@p.Slug?preview=1" target="_blank" rel="noopener">Preview as visitor</a>
+    @if (p.IsPublic)
+    {
+        <form method="post" asp-action="Visibility"><input type="hidden" name="isPublic" value="false" /><button class="btn btn-outline-danger">Make private</button></form>
+    }
+    else
+    {
+        <button type="button" class="btn btn-primary" data-open-dialog="#publishDialog">Make public</button>
+    }
+</div>
+
+<dialog id="publishDialog" class="pcv-dialog">
+    <h2 class="h5">Make your profile public?</h2>
+    <p>Anyone with the link will see:</p>
+    <ul>
+        <li>Your name, headline, summary and location</li>
+        <li>Claims you marked public, with their verification history and limits</li>
+        <li>Public URL evidence links (never uploaded files)</li>
+        <li>Your trust score if you allow it, and linked accounts you marked public</li>
+        <li>A public email only if you switch it on</li>
+    </ul>
+    <p>Recruiters can find you in search. You can switch back to private at any time.</p>
+    <form method="post" asp-action="Visibility" class="d-flex gap-2">
+        <input type="hidden" name="isPublic" value="true" />
+        <button class="btn btn-primary">Yes, make it public</button>
+        <button type="button" class="btn btn-outline-secondary" data-close-dialog>Cancel</button>
+    </form>
+</dialog>
+
+<form method="post" asp-action="Save" class="card card-body mb-4">
+    <h2 class="h5">Details</h2>
+    <label class="form-label" for="Headline">Headline (required to publish)</label>
+    <input id="Headline" name="Headline" value="@p.Headline" maxlength="160" class="form-control mb-2" dir="auto" />
+    <label class="form-label" for="Summary">Summary</label>
+    <textarea id="Summary" name="Summary" maxlength="1500" rows="4" class="form-control mb-2" dir="auto">@p.Summary</textarea>
+    <label class="form-label" for="Location">Location</label>
+    <input id="Location" name="Location" value="@p.Location" maxlength="100" class="form-control mb-2" dir="auto" />
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ShowTrustScore" name="ShowTrustScore" value="true" @(p.ShowTrustScore ? "checked" : "") /><label class="form-check-label" for="ShowTrustScore">Show my trust score</label></div>
+    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="AllowSearchEngines" name="AllowSearchEngines" value="true" @(p.AllowSearchEngines ? "checked" : "") /><label class="form-check-label" for="AllowSearchEngines">Allow search engines to index my profile</label></div>
+    <label class="form-label" for="PublicEmail">Public email (optional)</label>
+    <input id="PublicEmail" name="PublicEmail" type="email" value="@p.PublicEmail" maxlength="256" class="form-control mb-2" />
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="ShowPublicEmail" name="ShowPublicEmail" value="true" @(p.ShowPublicEmail ? "checked" : "") /><label class="form-check-label" for="ShowPublicEmail">Show this email on my public profile</label></div>
+    <div><button class="btn btn-primary">Save details</button></div>
+</form>
+
+<form method="post" asp-action="Slug" class="card card-body mb-4" data-slug-check="/candidate/profile/slug-available">
+    <h2 class="h5">Public address</h2>
+    <div class="input-group mb-1"><span class="input-group-text">/p/</span><input id="Slug" name="Slug" value="@p.Slug" maxlength="60" class="form-control" autocomplete="off" /></div>
+    <p id="slugStatus" class="small text-muted" aria-live="polite"></p>
+    <p class="small text-warning-emphasis">Changing it breaks old links and QR codes in PDFs you already exported. You can change it once every 90 days.@(Model.NextSlugChange is { } d ? " Next change possible after " + d.ToString("d MMM yyyy") + "." : "")</p>
+    <div><button class="btn btn-outline-primary">Change address</button></div>
+</form>
+
+<h2 class="h5">My claims and visibility</h2>
+<div class="table-responsive">
+    <table class="table table-sm align-middle">
+        <thead><tr><th>Claim</th><th>Type</th><th>Status</th><th>On public profile</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Claims)
+        {
+            <tr>
+                <td dir="auto">@c.Title</td><td>@c.TypeKey</td><td>@VerificationLabels.Describe(c.Status)</td>
+                <td>@(c.IsPublic ? "Public" : "Private")</td>
+                <td><a href="/candidate/claims/@c.ClaimId">Change visibility</a></td>
+            </tr>
+        }
+        @if (Model.Claims.Count == 0) { <tr><td colspan="5" class="text-muted">No claims yet. <a href="/candidate/claims/create">Add one</a>.</td></tr> }
+        </tbody>
+    </table>
+</div>

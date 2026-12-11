@@ -1,0 +1,53 @@
+@model IReadOnlyList<ScoreWeightView>
+@{ ViewData["Title"] = "How verification works | ProofCV"; }
+@section Styles { <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" /> }
+
+<div class="container py-5">
+    <h1>How verification works</h1>
+    <p class="lead">Every claim carries the strongest check that currently stands, plus a plain statement of what that check cannot prove.</p>
+
+    <h2 class="h4 mt-4">Levels and their limits</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Level</th><th>Limit</th></tr></thead>
+            <tbody>
+            @foreach (var l in new[] { VerificationLevel.IssuerVerified, VerificationLevel.AccountApiVerified, VerificationLevel.RefereeConfirmed, VerificationLevel.EmailVerified, VerificationLevel.LinkChecked, VerificationLevel.SelfClaimed })
+            {
+                <tr><td class="@VerificationLabels.CssClass(l)"><i class="bi bi-@VerificationLabels.Icon(l)" aria-hidden="true"></i> @VerificationLabels.DisplayName(l)</td><td>@VerificationLabels.Limitation(l)</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4 mt-4">Claim status</h2>
+    <ul>
+        <li><strong>Self-claimed</strong>: entered by the candidate, no independent check.</li>
+        <li><strong>Pending</strong>: a check was started and is waiting for a result.</li>
+        <li><strong>Verified</strong>: at least one check succeeded and has not expired or been revoked.</li>
+        <li><strong>Failed</strong>: the latest check did not succeed.</li>
+        <li><strong>Expired</strong>: the check was valid once but its time ran out.</li>
+        <li><strong>Revoked</strong>: the credential or check was withdrawn. The history stays visible.</li>
+    </ul>
+
+    <h2 class="h4 mt-4">Trust score formula</h2>
+    <p>Only verified claims score. Each level earns points per claim up to a cap, then the total is limited to 100.</p>
+    <div class="table-responsive">
+        <table class="table table-sm">
+            <thead><tr><th>Level</th><th>Points per claim</th><th>Claims counted (cap)</th></tr></thead>
+            <tbody>
+            @foreach (var w in Model.OrderByDescending(w => w.Level))
+            {
+                <tr><td>@VerificationLabels.DisplayName(w.Level)</td><td>@w.Points</td><td>@w.Cap</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <ul>
+        <li>Claims that rely on the same source (the same certificate, account or referee address) count once. A single referee can support up to two claims.</li>
+        <li>Pending, failed, expired, revoked and self-claimed items score zero.</li>
+        <li>Bands: 0 to 24 little verified evidence, 25 to 49 some, 50 to 74 good, 75 to 100 strong.</li>
+    </ul>
+
+    <h2 class="h4 mt-4">What ProofCV cannot prove</h2>
+    <p>The score summarises how many claims have independent checks. It does not measure candidate quality, honesty or ability. Read the individual claims and their limits.</p>
+</div>

@@ -1,0 +1,21 @@
+@model IReadOnlyList<ProofCV.Application.Verification.ProviderRow>
+@{ ViewData["Title"] = "Certificate providers"; }
+<h1 class="h3 mb-3">Recognised certificate providers</h1>
+<p class="text-muted">A link check only succeeds when the final host equals or ends with one of the active domains below.</p>
+<form method="post" action="/admin/providers/create" class="row g-2 mb-4">
+  @Html.AntiForgeryToken()
+  <div class="col-md-4"><input class="form-control" name="name" placeholder="Name" maxlength="100" required aria-label="Name" /></div>
+  <div class="col-md-5"><input class="form-control" name="domain" placeholder="example.com" required dir="ltr" aria-label="Domain" /></div>
+  <div class="col-md-3"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Name</th><th>Domain</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var p in Model) {
+  <tr><td colspan="3"><form method="post" action="/admin/providers/@p.Id/update" class="row g-2">
+  @Html.AntiForgeryToken()
+      <div class="col-md-5"><input class="form-control form-control-sm" name="name" value="@p.Name" maxlength="100" aria-label="Name" /></div>
+      <div class="col-md-5"><input class="form-control form-control-sm" name="domain" value="@p.Domain" dir="ltr" aria-label="Domain" /></div>
+      <div class="col-md-2"><button class="btn btn-sm btn-outline-primary">Save</button> <span class="badge @(p.IsActive ? "bg-success" : "bg-secondary")">@(p.IsActive ? "Active" : "Inactive")</span></div>
+    </form></td>
+    <td><form method="post" action="/admin/providers/@p.Id/toggle">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-secondary">@(p.IsActive ? "Deactivate" : "Activate")</button></form></td></tr> }
+</tbody></table></div>

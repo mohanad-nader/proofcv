@@ -1,0 +1,11 @@
+@model (VerificationLevel Level, ClaimStatus Status)
+@{
+  var (level, status) = Model;
+  var self = level == VerificationLevel.SelfClaimed;
+  var stateCss = status is ClaimStatus.Revoked ? "pcv-badge-revoked" : status is ClaimStatus.Expired ? "pcv-badge-expired" : "";
+}
+<span class="pcv-badge @VerificationLabels.CssClass(level) @(self ? "pcv-badge-hollow" : "") @stateCss" title="@VerificationLabels.Limitation(level)">
+  <i class="bi bi-@VerificationLabels.Icon(level)"></i> @VerificationLabels.DisplayName(level)
+</span>
+@if (status == ClaimStatus.Revoked) { <span class="pcv-badge pcv-badge-revoked"><i class="bi bi-x-octagon-fill"></i> Revoked</span> }
+else if (status == ClaimStatus.Expired) { <span class="pcv-badge pcv-badge-expired"><i class="bi bi-hourglass-bottom"></i> Expired</span> }

@@ -1,0 +1,5 @@
+@model (int Score, string Band)
+<div class="pcv-score" role="img" aria-label="Trust score @Model.Score out of 100, @Model.Band">
+  <div class="pcv-score-ring" data-score="@Model.Score"><span>@Model.Score</span></div>
+  <div class="pcv-score-band">@Model.Band</div>
+</div>

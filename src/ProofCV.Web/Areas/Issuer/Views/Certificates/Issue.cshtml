@@ -1,0 +1,20 @@
+@model ProofCV.Web.Areas.Issuer.Models.Certificates.IssueVm
+@{ ViewData["Title"] = "Issue credential"; }
+<h1 class="h4">Issue a credential</h1>
+@if (Model.Templates.Count == 0)
+{
+    <div class="alert alert-info">You need an active template first. <a asp-controller="Templates" asp-action="Create">Create a template</a>.</div>
+}
+else
+{
+    <form method="post" class="card card-body" style="max-width:640px">
+  @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="TemplateId" class="form-label">Template</label>
+            <select asp-for="TemplateId" class="form-select" asp-items="@(new SelectList(Model.Templates, "Id", "Name"))"><option value="">Choose a template</option></select></div>
+        <div class="mb-3"><label asp-for="RecipientName" class="form-label">Recipient name</label><input asp-for="RecipientName" class="form-control" dir="auto" /><span asp-validation-for="RecipientName" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="RecipientEmail" class="form-label">Recipient email</label><input asp-for="RecipientEmail" class="form-control" /><div class="form-text">The recipient claims the credential with a ProofCV account that uses this address.</div><span asp-validation-for="RecipientEmail" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="ExpiresAt" class="form-label">Expiry date (optional)</label><input asp-for="ExpiresAt" class="form-control" type="date" /><div class="form-text">Overrides the template validity. The credential expires at the end of that day (UTC).</div></div>
+        <div><button class="btn btn-primary" type="submit">Issue</button> <a class="btn btn-link" asp-action="Index">Cancel</a></div>
+    </form>
+}

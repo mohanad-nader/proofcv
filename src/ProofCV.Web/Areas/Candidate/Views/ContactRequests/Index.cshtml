@@ -1,0 +1,28 @@
+@model PagedResult<InboxItem>
+@{ ViewData["Title"] = "Contact requests"; }
+
+<h1 class="h3">Contact requests</h1>
+<p class="text-muted">Recruiters never see your email unless you accept.</p>
+
+@foreach (var r in Model.Items)
+{
+    <article class="card card-body mb-3">
+        <div class="d-flex justify-content-between flex-wrap">
+            <h2 class="h6 mb-1" dir="auto">@r.Subject</h2>
+            <span class="badge text-bg-secondary">@r.Status</span>
+        </div>
+        <p class="small text-muted mb-2">From <strong dir="auto">@r.RecruiterName</strong>@if (!string.IsNullOrEmpty(r.Company)) { <span> at <span dir="auto">@r.Company</span></span> }
+            @if (!string.IsNullOrEmpty(r.Website)) { <span> | <a href="@r.Website" rel="noopener noreferrer nofollow" target="_blank">@r.Website</a></span> }
+            | @r.CreatedAt.ToString("d MMM yyyy")</p>
+        <p class="mb-3" dir="auto" style="white-space: pre-wrap">@r.Message</p>
+        @if (r.Status == ContactRequestStatus.Pending)
+        {
+            <div class="d-flex gap-2">
+                <form method="post" asp-action="Accept" asp-route-id="@r.Id"><button class="btn btn-primary btn-sm">Accept and share my email</button></form>
+                <form method="post" asp-action="Reject" asp-route-id="@r.Id"><button class="btn btn-outline-secondary btn-sm">Decline</button></form>
+            </div>
+        }
+    </article>
+}
+@if (Model.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "inbox", title = "No requests yet", text = "When a recruiter writes to you, it appears here." }) }
+@await Component.InvokeAsync("Pagination", Model)

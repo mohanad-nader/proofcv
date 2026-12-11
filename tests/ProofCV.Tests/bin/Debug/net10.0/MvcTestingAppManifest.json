@@ -1,0 +1,6 @@
+{
+  "ProofCV.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/mnt\/Data\/Studying\/Extra\/FullStack\/Depi\/ProofCV\/src\/ProofCV.Application",
+  "ProofCV.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/mnt\/Data\/Studying\/Extra\/FullStack\/Depi\/ProofCV\/src\/ProofCV.Domain",
+  "ProofCV.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/mnt\/Data\/Studying\/Extra\/FullStack\/Depi\/ProofCV\/src\/ProofCV.Infrastructure",
+  "ProofCV.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/mnt\/Data\/Studying\/Extra\/FullStack\/Depi\/ProofCV\/src\/ProofCV.Web"
+}

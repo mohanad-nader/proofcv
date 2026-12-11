@@ -1,0 +1,14 @@
+@model ProofCV.Application.Platform.HealthReport
+@{ ViewData["Title"] = "Health"; }
+<h1 class="h3 mb-3">System health</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Database</div><div class="fs-5">@(Model.DatabaseOk ? "Connected" : "Unreachable")</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Emails pending</div><div class="fs-5">@Model.EmailPending</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Emails failed</div><div class="fs-5">@Model.EmailFailed</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Integration links with errors</div><div class="fs-5">@Model.ExternalLinkErrors</div></div></div>
+</div>
+<div class="card mb-3"><div class="card-header">Background jobs</div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Job</th><th>Last started (UTC)</th><th>Result</th><th>Items</th><th>Error</th></tr></thead><tbody>
+@foreach (var j in Model.Jobs) { <tr><td>@j.JobName</td><td>@j.LastStartedAt?.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@(j.LastSuccess is null ? "running" : j.LastSuccess == true ? "ok" : "failed")</td><td>@j.LastItems</td><td class="text-break small">@j.LastError</td></tr> }
+@if (Model.Jobs.Count == 0) { <tr><td colspan="5" class="text-muted">No job has run yet.</td></tr> }
+</tbody></table></div></div>
+<p class="text-muted small">Version @Model.Version · built @Model.BuildTime.ToString("yyyy-MM-dd HH:mm") UTC</p>

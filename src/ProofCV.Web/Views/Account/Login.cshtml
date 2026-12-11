@@ -1,0 +1,15 @@
+@model LoginVm
+@{ ViewData["Title"] = "Sign in"; }
+<div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+<h1 class="h3 mb-3">Sign in</h1>
+<form method="post" asp-action="Login" novalidate>
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+  <input type="hidden" asp-for="ReturnUrl" />
+  <div class="mb-3"><label class="form-label" asp-for="Email">Email</label><input class="form-control" asp-for="Email" type="email" autocomplete="email" dir="ltr" /><span class="text-danger small" asp-validation-for="Email"></span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Password">Password</label><div class="input-group"><input class="form-control" asp-for="Password" type="password" autocomplete="current-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div><span class="text-danger small" asp-validation-for="Password"></span></div>
+  <div class="form-check mb-3"><input class="form-check-input" asp-for="RememberMe" /><label class="form-check-label" asp-for="RememberMe">Remember me</label></div>
+  <button class="btn btn-primary" type="submit">Sign in</button>
+  <a class="btn btn-link" href="/account/forgot-password">Forgot password?</a> <a class="btn btn-link" href="/account/register">Create account</a>
+  @if (Model.ShowResend) { <div class="mt-3"><a href="/account/resend-confirmation">Resend the confirmation email</a></div> }
+</form>
+</div></div>

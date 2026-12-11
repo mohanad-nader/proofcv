@@ -1,0 +1,17 @@
+@model RegisterVm
+@{ ViewData["Title"] = "Create your account"; }
+<div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+<h1 class="h3 mb-3">Create your account</h1>
+<form method="post" asp-action="Register" novalidate>
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+  <div class="mb-3"><label class="form-label" asp-for="DisplayName">Display name</label><input class="form-control" asp-for="DisplayName" type="text"  /><span class="text-danger small" asp-validation-for="DisplayName"></span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Email">Email</label><input class="form-control" asp-for="Email" type="email" autocomplete="email" dir="ltr" /><span class="text-danger small" asp-validation-for="Email"></span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Password">Password (10+ characters)</label><div class="input-group"><input class="form-control" asp-for="Password" type="password" autocomplete="new-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div><span class="text-danger small" asp-validation-for="Password"></span></div>
+  <div class="mb-3"><label class="form-label" asp-for="ConfirmPassword">Confirm password</label><div class="input-group"><input class="form-control" asp-for="ConfirmPassword" type="password" autocomplete="new-password" /><button class="btn btn-outline-secondary" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div><span class="text-danger small" asp-validation-for="ConfirmPassword"></span></div>
+  <fieldset class="mb-3"><legend class="form-label fs-6">I am a</legend>
+    <div class="form-check"><input class="form-check-input" type="radio" asp-for="AccountType" value="Candidate" id="at-c" /><label class="form-check-label" for="at-c">Candidate (build a verified CV)</label></div>
+    <div class="form-check"><input class="form-check-input" type="radio" asp-for="AccountType" value="Recruiter" id="at-r" /><label class="form-check-label" for="at-r">Recruiter (find verified candidates)</label></div>
+    <span class="text-danger small" asp-validation-for="AccountType"></span></fieldset>
+  <button class="btn btn-primary" type="submit">Register</button> <a class="btn btn-link" href="/account/login">I already have an account</a>
+</form>
+</div></div>

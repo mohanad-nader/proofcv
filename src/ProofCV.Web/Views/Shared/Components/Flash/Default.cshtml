@@ -1,0 +1,9 @@
+@model IEnumerable<(string Kind, string Text)>
+<div aria-live="polite" class="pcv-flash">
+@foreach (var (kind, text) in Model)
+{
+  var cls = kind switch { "success" => "alert-success", "error" => "alert-danger", "warning" => "alert-warning", _ => "alert-info" };
+  var icon = kind switch { "success" => "check-circle", "error" => "exclamation-octagon", "warning" => "exclamation-triangle", _ => "info-circle" };
+  <div class="alert @cls d-flex align-items-center" role="alert"><i class="bi bi-@icon me-2"></i><span>@text</span></div>
+}
+</div>

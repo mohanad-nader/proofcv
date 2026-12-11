@@ -1,0 +1,31 @@
+@using ProofCV.Domain.Enums
+@model ProofCV.Application.Issuers.IssuerQueueDetail
+@{ Layout = "_DashboardLayout"; ViewData["Title"] = "Issuer application"; }
+<h1 class="h4" dir="auto">@Model.Name</h1>
+<p>Status: <span class="badge text-bg-secondary">@Model.Status</span></p>
+<div class="row g-4">
+    <div class="col-lg-7"><div class="card card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Description</dt><dd class="col-sm-8" dir="auto">@(Model.Description ?? "none")</dd>
+            <dt class="col-sm-4">Website</dt><dd class="col-sm-8">@(Model.Website ?? "none")</dd>
+            <dt class="col-sm-4">Contact email</dt><dd class="col-sm-8">@Model.ContactEmail</dd>
+            <dt class="col-sm-4">Applicant account</dt><dd class="col-sm-8">@Model.ApplicantEmail</dd>
+            <dt class="col-sm-4">Declared domains</dt><dd class="col-sm-8">@(Model.Domains.Count == 0 ? "none" : string.Join(", ", Model.Domains))</dd>
+            <dt class="col-sm-4">Domain hint</dt><dd class="col-sm-8">@(Model.DomainMatches ? "The applicant's email domain matches a declared domain." : "The applicant's email domain does not match a declared domain.") <span class="text-muted">(context, not proof)</span></dd>
+            <dt class="col-sm-4">Application note</dt><dd class="col-sm-8" dir="auto">@Model.ApplicationNote</dd>
+            @if (!string.IsNullOrWhiteSpace(Model.ReviewNote)) { <dt class="col-sm-4">Review note</dt><dd class="col-sm-8" dir="auto">@Model.ReviewNote</dd> }
+        </dl>
+    </div></div>
+    <div class="col-lg-5">
+        <form method="post" class="card card-body">
+  @Html.AntiForgeryToken()
+            <h2 class="h6">Decision</h2>
+            <textarea name="Note" class="form-control mb-2" rows="3" maxlength="1000" placeholder="Note (required to reject or suspend)"></textarea>
+            <div class="d-flex flex-wrap gap-2">
+                @if (Model.Status != IssuerStatus.Approved) { <button class="btn btn-success" asp-action="Approve" asp-route-id="@Model.Id" type="submit">Approve</button> }
+                @if (Model.Status == IssuerStatus.Pending) { <button class="btn btn-outline-danger" asp-action="Reject" asp-route-id="@Model.Id" type="submit">Reject</button> }
+                @if (Model.Status == IssuerStatus.Approved) { <button class="btn btn-outline-warning" asp-action="Suspend" asp-route-id="@Model.Id" type="submit">Suspend</button> }
+            </div>
+        </form>
+    </div>
+</div>

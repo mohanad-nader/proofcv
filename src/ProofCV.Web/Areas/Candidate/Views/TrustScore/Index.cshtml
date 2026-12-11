@@ -1,0 +1,15 @@
+@model TrustScoreVm
+@{ ViewData["Title"] = "Trust score"; }
+<h1 class="h3 mb-3">Trust score</h1>
+<div class="mb-3">@await Component.InvokeAsync("TrustScoreBadge", new { score = Model.Score.Score, band = Model.Score.Band })</div>
+<div class="alert alert-light border">@Model.Score.Disclaimer</div>
+<div class="row g-4">
+  <div class="col-lg-7"><h2 class="h5">Your claims</h2><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Claim</th><th>Level</th><th>Points</th><th>Note</th></tr></thead><tbody>
+  @foreach (var l in Model.Score.Lines) { <tr><td dir="auto"><a href="/candidate/claims/@l.ClaimId">@l.ClaimTitle</a></td><td>@VerificationLabels.DisplayName(l.Level)</td><td>@l.Points</td><td>@l.Note</td></tr> }
+  @if (Model.Score.Lines.Count == 0) { <tr><td colspan="4" class="text-muted">You have no claims yet.</td></tr> }
+  </tbody></table></div></div>
+  <div class="col-lg-5"><h2 class="h5">Formula (version @Model.Score.FormulaVersion)</h2><table class="table table-sm"><thead><tr><th>Level</th><th>Points</th><th>Counted up to</th></tr></thead><tbody>
+  @foreach (var w in Model.Weights) { <tr><td>@VerificationLabels.DisplayName(w.Level)</td><td>@w.Points</td><td>@w.Cap claims</td></tr> }
+  </tbody></table>
+  <ul class="small text-muted"><li>Only verified claims score. Pending, failed, expired and revoked claims score 0.</li><li>One claim per source counts (two per referee).</li><li>The total is capped at 100.</li><li>Bands: under 25 little, 25 to 49 some, 50 to 74 good, 75 and above strong verified evidence.</li></ul></div>
+</div>

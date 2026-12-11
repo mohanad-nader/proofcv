@@ -1,0 +1,23 @@
+@model PagedResult<OutboxItem>
+@{ ViewData["Title"] = "My contact requests"; }
+<h1 class="h3">My contact requests</h1>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th>Candidate</th><th>Subject</th><th>Status</th><th>Sent</th><th>Shared email</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var r in Model.Items)
+        {
+            <tr>
+                <td dir="auto">@if (r.CandidateSlug is not null) { <a href="/p/@r.CandidateSlug">@r.CandidateName</a> } else { @r.CandidateName }</td>
+                <td dir="auto">@r.Subject</td>
+                <td>@r.Status</td>
+                <td>@r.CreatedAt.ToString("d MMM yyyy")</td>
+                <td>@r.SharedEmail</td>
+                <td>@if (r.Status == ContactRequestStatus.Pending) { <form method="post" asp-action="Withdraw" asp-route-id="@r.Id"><button class="btn btn-sm btn-outline-secondary">Withdraw</button></form> }</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+@if (Model.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "send", title = "No requests yet", text = "Open a candidate profile to send a request." }) }
+@await Component.InvokeAsync("Pagination", Model)

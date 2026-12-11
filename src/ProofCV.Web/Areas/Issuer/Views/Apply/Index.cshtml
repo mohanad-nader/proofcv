@@ -1,0 +1,29 @@
+@model ProofCV.Web.Areas.Issuer.Models.Apply.IndexVm
+@{ ViewData["Title"] = "Become an issuer"; }
+@if (Model.Existing is { } o)
+{
+    <h1 class="h4">Issuer application</h1>
+    <div class="card"><div class="card-body">
+        <p class="mb-1"><strong dir="auto">@o.Name</strong></p>
+        <p>Status: <span class="badge text-bg-@(o.Status == ProofCV.Domain.Enums.IssuerStatus.Approved ? "success" : o.Status == ProofCV.Domain.Enums.IssuerStatus.Pending ? "secondary" : "danger")">@o.Status</span></p>
+        @if (!string.IsNullOrWhiteSpace(o.ReviewNote)) { <p class="mb-1">Reviewer note:</p><p class="text-muted" dir="auto">@o.ReviewNote</p> }
+        @if (o.Status == ProofCV.Domain.Enums.IssuerStatus.Approved) { <a class="btn btn-primary" href="/issuer">Open issuer dashboard</a> }
+        @if (o.Status == ProofCV.Domain.Enums.IssuerStatus.Pending) { <p class="text-muted mb-0">An administrator will review your application. You will get a notification.</p> }
+    </div></div>
+}
+else
+{
+    <h1 class="h4">Become an issuer</h1>
+    <p class="text-muted">Approved organizations can issue credentials that candidates attach to their profile. An administrator reviews each organization once.</p>
+    <form method="post" class="card card-body" style="max-width:720px">
+  @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3"><label asp-for="Name" class="form-label">Organization name</label><input asp-for="Name" class="form-control" dir="auto" /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Description" class="form-label">Description</label><textarea asp-for="Description" class="form-control" rows="2" dir="auto"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="Website" class="form-label">Website</label><input asp-for="Website" class="form-control" placeholder="https://" /><span asp-validation-for="Website" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="ContactEmail" class="form-label">Contact email</label><input asp-for="ContactEmail" class="form-control" /><span asp-validation-for="ContactEmail" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="DomainsCsv" class="form-label">Organization domains</label><input asp-for="DomainsCsv" class="form-control" placeholder="example.edu, example.org" /><div class="form-text">Comma separated. Used by reviewers as context, not as proof.</div><span asp-validation-for="DomainsCsv" class="text-danger"></span></div>
+        <div class="mb-3"><label asp-for="ApplicationNote" class="form-label">What do you issue, and why?</label><textarea asp-for="ApplicationNote" class="form-control" rows="4" dir="auto"></textarea><span asp-validation-for="ApplicationNote" class="text-danger"></span></div>
+        <button class="btn btn-primary" type="submit">Send application</button>
+    </form>
+}

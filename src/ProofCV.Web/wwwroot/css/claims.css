@@ -1,0 +1,7 @@
+/* Claims and verification pages (Agent B) */
+.claim-handle { cursor: grab; }
+[data-reorder-list="on"] li.dragging { opacity: .45; }
+[data-reorder-list="on"] li.drop-target { outline: 2px dashed var(--pcv-crimson); }
+.claim-type-card { transition: transform .12s ease, box-shadow .12s ease; color: var(--pcv-ink); }
+.claim-type-card:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
+.nav-tabs .nav-link.active { color: var(--pcv-crimson); font-weight: 600; }

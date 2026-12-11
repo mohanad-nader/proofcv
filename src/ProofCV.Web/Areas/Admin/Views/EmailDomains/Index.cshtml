@@ -1,0 +1,23 @@
+@model IReadOnlyList<ProofCV.Application.Verification.EmailDomainRow>
+@{ ViewData["Title"] = "Trusted email domains"; }
+<h1 class="h3 mb-3">Trusted email domains</h1>
+<p class="text-muted">Education claims need an Academic domain. Employment claims accept any trusted domain or any domain that is not a free mail provider.</p>
+<form method="post" action="/admin/email-domains/create" class="row g-2 mb-4">
+  @Html.AntiForgeryToken()
+  <div class="col-md-3"><input class="form-control" name="domain" placeholder="example.edu" required dir="ltr" aria-label="Domain" /></div>
+  <div class="col-md-4"><input class="form-control" name="institutionName" placeholder="Institution" maxlength="150" required aria-label="Institution" /></div>
+  <div class="col-md-3"><select class="form-select" name="kind" aria-label="Kind">@foreach (var k in Enum.GetValues<EmailDomainKind>()) { <option value="@k">@k</option> }</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+</form>
+<div class="table-responsive"><table class="table align-middle"><tbody>
+@foreach (var d in Model) {
+  <tr><td><form method="post" action="/admin/email-domains/@d.Id/update" class="row g-2">
+  @Html.AntiForgeryToken()
+      <div class="col-md-3"><input class="form-control form-control-sm" name="domain" value="@d.Domain" dir="ltr" aria-label="Domain" /></div>
+      <div class="col-md-4"><input class="form-control form-control-sm" name="institutionName" value="@d.InstitutionName" maxlength="150" aria-label="Institution" /></div>
+      <div class="col-md-3"><select class="form-select form-select-sm" name="kind" aria-label="Kind">@foreach (var k in Enum.GetValues<EmailDomainKind>()) { <option value="@k" selected="@(k == d.Kind)">@k</option> }</select></div>
+      <div class="col-md-2"><button class="btn btn-sm btn-outline-primary">Save</button> <span class="badge @(d.IsActive ? "bg-success" : "bg-secondary")">@(d.IsActive ? "Active" : "Inactive")</span></div>
+    </form></td>
+    <td><form method="post" action="/admin/email-domains/@d.Id/toggle">
+  @Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-secondary">@(d.IsActive ? "Deactivate" : "Activate")</button></form></td></tr> }
+</tbody></table></div>

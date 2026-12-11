@@ -1,0 +1,37 @@
+@model ProofCV.Web.Areas.Candidate.Models.Certificates.IndexVm
+@{ Layout = "_DashboardLayout"; ViewData["Title"] = "My credentials"; }
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+<h1 class="h4 mb-3">My credentials</h1>
+<form method="post" asp-action="Claim" class="card card-body mb-4" style="max-width:640px">
+    <label for="PublicId" class="form-label">Claim a credential by id</label>
+    <div class="input-group">
+        <input id="PublicId" name="PublicId" class="form-control" placeholder="PCV-XXXX-XXXX-XXXX-XXXX" maxlength="40" required />
+        <button class="btn btn-primary" type="submit">Claim</button>
+    </div>
+    <div class="form-text">The credential must have been issued to the email address of your account.</div>
+</form>
+@if (Model.Items.Count == 0) { <p class="text-muted">No credentials on your account yet.</p> }
+else
+{
+    <div class="row g-3">
+    @foreach (var c in Model.Items)
+    {
+        <div class="col-md-6"><div class="card h-100"><div class="card-body">
+            <h2 class="h6" dir="auto">@c.Title</h2>
+            <p class="mb-1 text-muted" dir="auto">@c.OrganizationName</p>
+            <p class="mb-2 small">Issued @c.IssuedAt.ToString("d MMM yyyy") <span class="pcv-state-@c.State">(@c.State)</span> <a href="/verify/@c.PublicId">View public page</a></p>
+            @if (c.ClaimId is { } claimId) { <a class="btn btn-sm btn-outline-primary" href="/candidate/claims/@claimId">Open on my profile</a> }
+            else if (c.State == "Valid")
+            {
+                <form method="post" asp-action="AddToCv" asp-route-id="@c.Id" class="d-flex gap-2">
+                    <select name="ClaimTypeKey" class="form-select form-select-sm" style="max-width:11rem" aria-label="Claim type">
+                        <option value="training">Training</option><option value="education">Education</option><option value="achievement">Achievement</option>
+                    </select>
+                    <button class="btn btn-sm btn-primary" type="submit">Add to my CV</button>
+                </form>
+            }
+            else { <span class="text-muted small">This credential can no longer be added.</span> }
+        </div></div></div>
+    }
+    </div>
+}

@@ -1,0 +1,40 @@
+@model ProofCV.Web.Areas.Issuer.Models.Certificates.DetailsVm
+@{
+    var d = Model.Detail; var r = d.Row;
+    ViewData["Title"] = "Credential";
+}
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+@section Scripts { <script src="~/js/issuer.js" asp-append-version="true"></script> }
+@section PageActions { <button type="button" class="btn btn-outline-secondary" data-print><i class="bi bi-printer"></i> Print / Save as PDF</button> }
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="pcv-cert" style="--pcv-accent:@d.AccentColor">
+            @if (d.HasLogo) { <img class="pcv-cert-logo" src="/issuer/organization/logo" alt="" /> }
+            <h2 dir="auto">@r.Title</h2>
+            <p class="pcv-cert-body" dir="auto">@d.BodyText</p>
+            <div class="pcv-cert-meta">
+                <div><div dir="auto"><strong>@d.OrganizationName</strong></div><div>Issued @r.IssuedAt.ToString("d MMMM yyyy")@(r.ExpiresAt is null ? "" : ", expires " + r.ExpiresAt.Value.ToString("d MMMM yyyy"))</div><div><code>@ProofCV.Application.Certificates.PublicIdGenerator.Format(r.PublicId)</code></div></div>
+                <img src="/verify/@r.PublicId/qr.png" alt="QR code to verify this credential" width="110" height="110" />
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card card-body mb-3">
+            <h2 class="h6">Details</h2>
+            <p class="mb-1">Recipient: <span dir="auto">@r.RecipientName</span> (@r.RecipientEmail)</p>
+            <p class="mb-1">State: <strong class="pcv-state-@r.State">@r.State</strong></p>
+            <p class="mb-1">Claimed by a ProofCV account: @(d.Claimed ? "Yes" : "Not yet")</p>
+            @if (r.RevokedAt is not null) { <p class="mb-1">Revoked on @r.RevokedAt.Value.ToString("d MMM yyyy"): <span dir="auto">@d.RevocationReason</span></p> }
+            <p class="mb-0">Public link: <a href="@Model.VerifyUrl">@Model.VerifyUrl</a></p>
+        </div>
+        @if (r.RevokedAt is null)
+        {
+            <form method="post" asp-action="Revoke" asp-route-id="@r.Id" class="card card-body border-danger">
+                <h2 class="h6 text-danger">Revoke this credential</h2>
+                <p class="small text-muted">The public page shows it as revoked and any candidate claim based on it loses its issuer verification.</p>
+                <textarea name="Reason" class="form-control mb-2" rows="2" maxlength="500" placeholder="Reason (5 to 500 characters)" required></textarea>
+                <button class="btn btn-outline-danger" type="submit">Revoke</button>
+            </form>
+        }
+    </div>
+</div>

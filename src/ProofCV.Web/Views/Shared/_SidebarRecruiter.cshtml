@@ -1,0 +1,8 @@
+@{ var path = Context.Request.Path.Value?.TrimEnd('/') ?? ""; bool Active(string h) => h.Length > 10 ? path.StartsWith(h, StringComparison.OrdinalIgnoreCase) : path.Equals(h, StringComparison.OrdinalIgnoreCase); }
+<ul class="nav flex-column">
+  <li class="nav-item"><a class="nav-link @(Active("/recruiter") ? "active" : "")" href="/recruiter"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/recruiter/search") ? "active" : "")" href="/recruiter/search"><i class="bi bi-search me-2"></i>Search candidates</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/recruiter/saved") ? "active" : "")" href="/recruiter/saved"><i class="bi bi-bookmark-star me-2"></i>Shortlists</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/recruiter/contact-requests") ? "active" : "")" href="/recruiter/contact-requests"><i class="bi bi-envelope me-2"></i>Contact requests</a></li>
+  <li class="nav-item"><a class="nav-link @(Active("/recruiter/company") ? "active" : "")" href="/recruiter/company"><i class="bi bi-building me-2"></i>Company</a></li>
+</ul>

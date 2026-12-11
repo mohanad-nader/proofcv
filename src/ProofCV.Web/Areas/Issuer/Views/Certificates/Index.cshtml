@@ -1,0 +1,27 @@
+@model ProofCV.Web.Areas.Issuer.Models.Certificates.IndexVm
+@{ ViewData["Title"] = "Credentials"; }
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> }
+@section PageActions { <a class="btn btn-primary" asp-action="Issue"><i class="bi bi-plus-lg"></i> Issue credential</a> }
+<h1 class="h4 mb-3">Issued credentials</h1>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5"><input name="q" value="@Model.Q" class="form-control" placeholder="Recipient or credential id" /></div>
+    <div class="col-md-3"><select name="state" class="form-select">
+        <option value="">All states</option>
+        @foreach (var s in new[] { "valid", "expired", "revoked" }) { <option value="@s" selected="@(Model.State == s)">@(char.ToUpper(s[0]) + s[1..])</option> }
+    </select></div>
+    <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Filter</button></div>
+</form>
+@if (Model.Page.Items.Count == 0) { <p class="text-muted">No credentials match.</p> }
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Credential</th><th>Recipient</th><th>Id</th><th>Issued</th><th>State</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Page.Items)
+        {
+            <tr><td><a asp-action="Details" asp-route-id="@c.Id" dir="auto">@c.Title</a></td><td dir="auto">@c.RecipientName<div class="text-muted small">@c.RecipientEmail</div></td>
+                <td><code>@ProofCV.Application.Certificates.PublicIdGenerator.Format(c.PublicId)</code></td><td>@c.IssuedAt.ToString("d MMM yyyy")</td><td class="pcv-state-@c.State">@c.State</td></tr>
+        }
+        </tbody></table></div>
+    <partial name="_Pager" model="@((Model.Page.Page, Model.Page.PageSize, Model.Page.TotalCount, "Index", Model.Q, Model.State))" />
+}

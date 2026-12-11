@@ -1,0 +1,11 @@
+@model PagedResult<ProofCV.Application.Platform.DisputeRow>
+@{ ViewData["Title"] = "Disputes"; }
+<h1 class="h3 mb-3">Disputes</h1>
+<div class="btn-group mb-3" role="group" aria-label="Filter by status">
+  <a class="btn btn-outline-secondary" href="/admin/disputes">All</a>
+  @foreach (var s in Enum.GetValues<DisputeStatus>()) { <a class="btn btn-outline-secondary" href="/admin/disputes?status=@s">@s</a> }
+</div>
+<div class="table-responsive"><table class="table table-hover"><thead><tr><th>Created</th><th>Type</th><th>Status</th><th>Raised by</th><th>Reason</th></tr></thead><tbody>
+@foreach (var d in Model.Items) { <tr><td>@d.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td><td><a href="/admin/disputes/@d.Id">@d.Type</a></td><td>@d.Status</td><td dir="ltr">@d.RaisedByEmail</td><td dir="auto">@d.ReasonPreview</td></tr> }
+</tbody></table></div>
+@await Component.InvokeAsync("Pagination", new { page = Model.Page, pageSize = Model.PageSize, totalCount = Model.TotalCount, baseUrl = "/admin/disputes" })

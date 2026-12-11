@@ -1,0 +1,28 @@
+@model SavedVm
+@{ ViewData["Title"] = "Saved candidates"; }
+<h1 class="h3">Saved candidates</h1>
+<p class="text-muted small">Notes and shortlists are visible to you only. Candidates are never told they were saved.</p>
+
+@foreach (var group in Model.Items.GroupBy(i => i.ShortlistName ?? "Unsorted"))
+{
+    <h2 class="h5 mt-4" dir="auto">@group.Key</h2>
+    @foreach (var i in group)
+    {
+        <article class="card card-body mb-2">
+            <div class="d-flex justify-content-between flex-wrap">
+                <div>
+                    @if (i.Slug is not null) { <a href="/p/@i.Slug" dir="auto"><strong>@i.DisplayName</strong></a> } else { <strong dir="auto">@i.DisplayName</strong><span class="badge text-bg-secondary ms-2">no longer public</span> }
+                    <div class="small text-muted" dir="auto">@i.Headline</div>
+                </div>
+                <form method="post" asp-action="Remove" asp-route-id="@i.Id"><button class="btn btn-sm btn-outline-danger">Remove</button></form>
+            </div>
+            <form method="post" asp-action="Update" asp-route-id="@i.Id" class="row g-2 mt-1">
+                <div class="col-md-4"><input name="ShortlistName" value="@i.ShortlistName" list="shortlists" maxlength="80" placeholder="Shortlist" class="form-control form-control-sm" /></div>
+                <div class="col-md-6"><input name="Note" value="@i.Note" maxlength="1000" placeholder="Private note" class="form-control form-control-sm" dir="auto" /></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-outline-primary w-100">Save</button></div>
+            </form>
+        </article>
+    }
+}
+<datalist id="shortlists">@foreach (var s in Model.Shortlists) { <option value="@s"></option> }</datalist>
+@if (Model.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "bookmark", title = "Nothing saved yet", text = "Save candidates from search results or their profiles." }) }

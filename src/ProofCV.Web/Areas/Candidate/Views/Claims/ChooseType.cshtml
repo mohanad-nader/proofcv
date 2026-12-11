@@ -1,0 +1,6 @@
+@model IReadOnlyList<ClaimTypeView>
+@{ ViewData["Title"] = "New claim"; }
+<h1 class="h3 mb-3">What do you want to add?</h1>
+<div class="row g-3">
+@foreach (var t in Model) { <div class="col-sm-6 col-lg-4"><a class="card h-100 text-decoration-none claim-type-card" href="/candidate/claims/create?typeId=@t.Id"><div class="card-body"><i class="bi bi-@t.Icon fs-2"></i><h2 class="h5 mt-2">@t.DisplayName</h2></div></a></div> }
+</div>

@@ -1,0 +1,17 @@
+@model PagedResult<ProofCV.Domain.Entities.Platform.AuditLogEntry>
+@{ ViewData["Title"] = "Audit log"; var f = (ProofCV.Application.Platform.AuditFilter)ViewBag.Filter; }
+<h1 class="h3 mb-3">Audit log</h1>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-2"><input type="date" class="form-control" name="from" value="@f.From?.ToString("yyyy-MM-dd")" aria-label="From" /></div>
+  <div class="col-md-2"><input type="date" class="form-control" name="to" value="@f.To?.ToString("yyyy-MM-dd")" aria-label="To" /></div>
+  <div class="col-md-2"><input class="form-control" name="action" value="@f.Action" placeholder="Action" /></div>
+  <div class="col-md-2"><input class="form-control" name="actor" value="@f.ActorEmail" placeholder="Actor email" /></div>
+  <div class="col-md-2"><input class="form-control" name="targetType" value="@f.TargetType" placeholder="Target type" /></div>
+  <div class="col-md-2"><input class="form-control" name="targetId" value="@f.TargetId" placeholder="Target id" /></div>
+  <div class="col-12 d-flex gap-2"><button class="btn btn-primary">Filter</button>
+    <a class="btn btn-outline-secondary" href="/admin/audit/export?from=@f.From?.ToString("yyyy-MM-dd")&to=@f.To?.ToString("yyyy-MM-dd")&action=@f.Action&actor=@f.ActorEmail&targetType=@f.TargetType&targetId=@f.TargetId">Export CSV</a></div>
+</form>
+<div class="table-responsive"><table class="table table-sm"><thead><tr><th>When (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>IP</th><th>Metadata</th></tr></thead><tbody>
+@foreach (var a in Model.Items) { <tr><td>@a.OccurredAt.ToString("yyyy-MM-dd HH:mm:ss")</td><td dir="ltr">@a.ActorEmail</td><td>@a.Action</td><td>@a.TargetType @a.TargetId</td><td>@a.IpAddress</td><td class="text-break small" dir="ltr">@a.MetadataJson</td></tr> }
+</tbody></table></div>
+@await Component.InvokeAsync("Pagination", new { page = Model.Page, pageSize = Model.PageSize, totalCount = Model.TotalCount, baseUrl = "/admin/audit?action=" + Uri.EscapeDataString(f.Action ?? "") })

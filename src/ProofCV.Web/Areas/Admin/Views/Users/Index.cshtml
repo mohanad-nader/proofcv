@@ -1,0 +1,14 @@
+@model PagedResult<ProofCV.Application.Platform.AdminUserRow>
+@{ ViewData["Title"] = "Users"; }
+<h1 class="h3 mb-3">Users</h1>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="q" value="@ViewBag.Q" placeholder="Email or name" aria-label="Search" /></div>
+  <div class="col-md-3"><select class="form-select" name="role" aria-label="Role"><option value="">Any role</option>@foreach (var r in RoleNames.All) { <option value="@r" selected="@(ViewBag.Role == r)">@r</option> }</select></div>
+  <div class="col-md-3"><select class="form-select" name="status" aria-label="Status"><option value="">Any status</option>@foreach (var s in Enum.GetValues<AccountStatus>()) { <option value="@s" selected="@(ViewBag.Status == s)">@s</option> }</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+<div class="table-responsive"><table class="table table-hover align-middle">
+  <thead><tr><th>Email</th><th>Name</th><th>Roles</th><th>Status</th><th>Last login</th></tr></thead><tbody>
+  @foreach (var u in Model.Items) { <tr><td dir="ltr"><a href="/admin/users/@u.Id">@u.Email</a></td><td dir="auto">@u.DisplayName</td><td>@string.Join(", ", u.Roles)</td><td>@u.Status</td><td>@(u.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "never")</td></tr> }
+</tbody></table></div>
+@await Component.InvokeAsync("Pagination", new { page = Model.Page, pageSize = Model.PageSize, totalCount = Model.TotalCount, baseUrl = "/admin/users?q=" + Uri.EscapeDataString((string?)ViewBag.Q ?? "") })

@@ -1,0 +1,12 @@
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using ProofCV.Application.Abstractions;
+global using ProofCV.Domain.Common;
+global using ProofCV.Domain.Constants;
+global using ProofCV.Domain.Entities.Claims;
+global using ProofCV.Domain.Entities.Issuers;
+global using ProofCV.Domain.Entities.Platform;
+global using ProofCV.Domain.Entities.Profiles;
+global using ProofCV.Domain.Enums;

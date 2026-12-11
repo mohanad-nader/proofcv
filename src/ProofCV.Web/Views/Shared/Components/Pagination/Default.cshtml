@@ -1,0 +1,13 @@
+@model (int Page, int PageSize, int TotalCount, string BaseUrl)
+@{
+  var pages = (int)Math.Ceiling(Model.TotalCount / (double)Math.Max(1, Model.PageSize));
+  var sep = Model.BaseUrl.Contains('?') ? "&" : "?";
+}
+@if (pages > 1)
+{
+  <nav aria-label="Pages"><ul class="pagination">
+    <li class="page-item @(Model.Page <= 1 ? "disabled" : "")"><a class="page-link" href="@Model.BaseUrl@sep@("page=" + (Model.Page - 1))">Previous</a></li>
+    <li class="page-item disabled"><span class="page-link">Page @Model.Page of @pages</span></li>
+    <li class="page-item @(Model.Page >= pages ? "disabled" : "")"><a class="page-link" href="@Model.BaseUrl@sep@("page=" + (Model.Page + 1))">Next</a></li>
+  </ul></nav>
+}

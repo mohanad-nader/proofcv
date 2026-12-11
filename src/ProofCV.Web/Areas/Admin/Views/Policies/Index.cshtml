@@ -1,0 +1,16 @@
+@model ProofCV.Web.Areas.Admin.Models.PoliciesVm
+@{ ViewData["Title"] = "Policies"; }
+<h1 class="h3 mb-3">Platform policies</h1>
+<form method="post" class="card card-body" style="max-width:640px" novalidate>
+  @Html.AntiForgeryToken()
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="mb-3"><label class="form-label" asp-for="RefereeTokenHours">Referee link validity (hours, 1-720)</label><input class="form-control" asp-for="RefereeTokenHours" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="EmailChallengeMinutes">Email challenge validity (minutes, 5-1440)</label><input class="form-control" asp-for="EmailChallengeMinutes" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="MaxRefereeRequestsPerClaim">Max referee requests per claim (1-10)</label><input class="form-control" asp-for="MaxRefereeRequestsPerClaim" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="MaxUploadBytes">Max upload size (bytes, 102400-20971520)</label><input class="form-control" asp-for="MaxUploadBytes" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="MaxEvidencePerClaim">Max evidence items per claim (1-50)</label><input class="form-control" asp-for="MaxEvidencePerClaim" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="MaxContactRequestsPerDay">Max contact requests per recruiter per day (1-100)</label><input class="form-control" asp-for="MaxContactRequestsPerDay" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="LinkCheckTimeoutSeconds">Link check timeout (seconds, 2-15)</label><input class="form-control" asp-for="LinkCheckTimeoutSeconds" /></div>
+  <div class="mb-3"><label class="form-label" asp-for="ContactRequestExpiryDays">Contact request expiry (days, 1-180)</label><input class="form-control" asp-for="ContactRequestExpiryDays" /></div>
+  <button class="btn btn-primary" type="submit">Save policies</button>
+</form>

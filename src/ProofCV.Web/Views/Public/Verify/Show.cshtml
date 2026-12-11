@@ -1,0 +1,41 @@
+@model ProofCV.Web.Controllers.Public.VerifyShowVm
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Credential verification";
+    var c = Model.Certificate;
+    var (cls, icon, head) = c.State switch
+    {
+        "Valid" => ("success", "patch-check-fill", "Valid credential"),
+        "Expired" => ("warning", "hourglass-bottom", "Expired credential"),
+        "Revoked" => ("danger", "x-octagon-fill", "Revoked credential"),
+        _ => ("warning", "exclamation-triangle-fill", "Issuing organization is suspended")
+    };
+}
+@section Styles { <link rel="stylesheet" href="~/css/issuer.css" asp-append-version="true" /> <meta name="robots" content="noindex" /> }
+<div class="container py-4" style="max-width:760px">
+    <div class="alert alert-@cls d-flex align-items-center gap-3" role="status">
+        <i class="bi bi-@icon fs-2"></i>
+        <div>
+            <div class="fw-bold fs-5">@head</div>
+            @if (c.State == "Revoked") { <div>Revoked on @c.RevokedAt?.ToString("d MMMM yyyy")@(string.IsNullOrWhiteSpace(c.RevocationReason) ? "" : ". Reason: " + c.RevocationReason)</div> }
+            @if (c.State == "Expired") { <div>Expired on @c.ExpiresAt?.ToString("d MMMM yyyy")</div> }
+            @if (c.State == "OrganizationSuspended") { <div>The organization that issued this credential is currently suspended. Treat it with care.</div> }
+        </div>
+    </div>
+    @if (!c.SignatureValid)
+    {
+        <div class="alert alert-danger" role="alert"><i class="bi bi-shield-exclamation"></i> The record failed its integrity check. Its content may have been changed after it was issued. Do not rely on it.</div>
+    }
+    <div class="card"><div class="card-body">
+        <h1 class="h4" dir="auto">@c.Title</h1>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Awarded to</dt><dd class="col-sm-8" dir="auto">@c.RecipientName</dd>
+            <dt class="col-sm-4">Issued by</dt><dd class="col-sm-8" dir="auto">@c.OrganizationName @(c.OrganizationApproved ? "(approved issuer)" : "(not currently approved)")</dd>
+            <dt class="col-sm-4">Issued on</dt><dd class="col-sm-8">@c.IssuedAt.ToString("d MMMM yyyy")</dd>
+            <dt class="col-sm-4">Expires</dt><dd class="col-sm-8">@(c.ExpiresAt is null ? "No expiry" : c.ExpiresAt.Value.ToString("d MMMM yyyy"))</dd>
+            <dt class="col-sm-4">Credential id</dt><dd class="col-sm-8"><code>@Model.DisplayId</code></dd>
+            <dt class="col-sm-4">Integrity check</dt><dd class="col-sm-8">@(c.SignatureValid ? "Passed" : "Failed")</dd>
+        </dl>
+    </div></div>
+    <p class="text-muted small mt-3">This page confirms that the organization named above issued this credential. It does not describe the recipient's skills.</p>
+</div>

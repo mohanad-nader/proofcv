@@ -1,0 +1,22 @@
+@model RefereeInviteView
+@{ ViewData["Title"] = "Confirm a claim"; }
+<div style="max-width:640px;margin:0 auto">
+<h1 class="h3">Can you confirm this claim?</h1>
+<p><strong dir="auto">@Model.CandidateDisplayName</strong> asked you to confirm the following. Please answer only if you know the facts first-hand.</p>
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h5" dir="auto">@Model.ClaimTitle</h2>
+  @if (!string.IsNullOrEmpty(Model.Organization)) { <div dir="auto">@Model.Organization</div> }
+  @if (Model.StartDate is not null) { <div class="text-muted small">@Model.StartDate.Value.ToString("MMM yyyy") - @(Model.EndDate?.ToString("MMM yyyy") ?? "present")</div> }
+  @if (!string.IsNullOrEmpty(Model.Description)) { <p class="mt-2 mb-0" dir="auto">@Model.Description</p> }
+</div></div>
+<form method="post">
+  @Html.AntiForgeryToken()
+  <div class="mb-3"><label class="form-label" for="reason">Comment (optional, max 1000 characters)</label><textarea class="form-control" id="reason" name="reason" rows="3" maxlength="1000" dir="auto"></textarea></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-success" name="response" value="Confirmed">Confirm</button>
+    <button class="btn btn-outline-danger" name="response" value="Rejected">Reject</button>
+    <button class="btn btn-outline-secondary" name="response" value="Declined">Decline to answer</button>
+  </div>
+</form>
+<p class="small text-muted mt-3">This link works once and expires on @Model.ExpiresAt.ToString("d MMM yyyy") (UTC). Your answer is recorded as "a referee" and your name is not shown publicly.</p>
+</div>

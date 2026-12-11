@@ -1,0 +1,66 @@
+@model CvVm
+@using ProofCV.Application.Profiles
+@{
+    ViewData["Title"] = "CV builder";
+    string Qs() => "templateKey=" + Model.TemplateKey;
+}
+@section Styles { <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" /> }
+@section Scripts { <script src="~/js/profile.js" asp-append-version="true"></script> }
+
+<h1 class="h3">CV builder</h1>
+
+@if (!Model.IsPublic)
+{
+    <div class="alert alert-warning">
+        PDF export needs a public profile, because the QR code must open a working page.
+        <form method="post" action="/candidate/profile/visibility" asp-antiforgery="true" class="d-inline"><input type="hidden" name="isPublic" value="true" /><button class="btn btn-sm btn-primary ms-2">Make profile public</button></form>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <form method="post" asp-action="Save" id="cvForm" data-preview="/candidate/cv/preview.pdf" data-download="/candidate/cv/download">
+            <h2 class="h5">Template</h2>
+            @foreach (var t in Model.Templates)
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="TemplateKey" id="t-@t.Key" value="@t.Key" @(t.Key == Model.TemplateKey ? "checked" : "") />
+                    <label class="form-check-label" for="t-@t.Key"><strong>@t.Name</strong><br /><span class="small text-muted">@t.Description</span></label>
+                </div>
+            }
+
+            <h2 class="h5 mt-3">Section order</h2>
+            <p class="small text-muted">Drag to reorder.</p>
+            <ul id="sectionList" class="list-group mb-3">
+                @foreach (var k in Model.SectionOrder)
+                {
+                    <li class="list-group-item" draggable="true" data-key="@k">@SectionCatalog.Title(k)<input type="hidden" name="SectionOrder" value="@k" /></li>
+                }
+            </ul>
+
+            <h2 class="h5">Claims</h2>
+            <p class="small text-muted">Public claims are ticked by default. Private claims can be added to your own PDF only.</p>
+            @foreach (var c in Model.Claims)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="claimIds" id="c-@c.ClaimId" value="@c.ClaimId" @(c.IsPublic ? "checked" : "") />
+                    <label class="form-check-label" for="c-@c.ClaimId" dir="auto">@c.Title@if (!c.IsPublic) { <span class="badge text-bg-secondary ms-1">not on your public profile</span> }</label>
+                </div>
+            }
+            @if (Model.Claims.Count == 0) { <p class="text-muted">No claims yet.</p> }
+
+            <h2 class="h5 mt-3">Extras</h2>
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="includeScore" id="includeScore" value="true" /><label class="form-check-label" for="includeScore">Include trust score (with its band)</label></div>
+            <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="includeEmail" id="includeEmail" value="true" /><label class="form-check-label" for="includeEmail">Include my public email</label></div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-outline-primary">Save preferences</button>
+                @if (Model.IsPublic) { <a id="cvDownload" class="btn btn-primary" href="/candidate/cv/download?@Qs()">Download PDF</a> }
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-7">
+        @if (Model.IsPublic) { <iframe id="cvPreview" class="cv-preview" title="CV preview" src="/candidate/cv/preview.pdf?@Qs()"></iframe> }
+        else { <div class="cv-preview d-flex align-items-center justify-content-center text-muted border rounded">Preview appears when your profile is public.</div> }
+    </div>
+</div>

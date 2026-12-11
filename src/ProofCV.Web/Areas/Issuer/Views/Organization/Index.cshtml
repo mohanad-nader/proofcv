@@ -1,0 +1,29 @@
+@model ProofCV.Web.Areas.Issuer.Models.Organization.IndexVm
+@{ ViewData["Title"] = "Organization"; }
+<h1 class="h4">Organization profile</h1>
+<p>Status: <span class="badge text-bg-success">@Model.Status</span></p>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form method="post" class="card card-body">
+  @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" dir="auto" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="2" dir="auto"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Website" class="form-label"></label><input asp-for="Website" class="form-control" /><span asp-validation-for="Website" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="ContactEmail" class="form-label">Contact email</label><input asp-for="ContactEmail" class="form-control" /><span asp-validation-for="ContactEmail" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="DomainsCsv" class="form-label">Domains</label><input asp-for="DomainsCsv" class="form-control" /><span asp-validation-for="DomainsCsv" class="text-danger"></span></div>
+            <button class="btn btn-primary" type="submit">Save</button>
+        </form>
+    </div>
+    <div class="col-lg-5">
+        <div class="card card-body">
+            <h2 class="h6">Logo</h2>
+            @if (Model.HasLogo) { <img src="/issuer/organization/logo" alt="Organization logo" class="mb-3" style="max-height:80px;max-width:200px" /> }
+            <form method="post" asp-action="Logo" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/png,image/jpeg" class="form-control mb-2" required />
+                <div class="form-text mb-2">PNG or JPG, up to 1 MB.</div>
+                <button class="btn btn-outline-primary" type="submit">Upload logo</button>
+            </form>
+        </div>
+    </div>
+</div>

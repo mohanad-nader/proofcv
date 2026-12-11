@@ -1,0 +1,31 @@
+@using ProofCV.Domain.Enums
+@model ProofCV.Web.Areas.Admin.Controllers.IssuersIndexVm
+@{ Layout = "_DashboardLayout"; ViewData["Title"] = "Issuer applications"; var pages = (int)Math.Ceiling(Model.Page.TotalCount / (double)Model.Page.PageSize); }
+<h1 class="h4 mb-3">Issuer applications</h1>
+<form method="get" class="mb-3 d-flex gap-2" style="max-width:360px">
+    <select name="status" class="form-select" aria-label="Status">
+        <option value="">All</option>
+        @foreach (var s in Enum.GetValues<IssuerStatus>()) { <option value="@((int)s)" selected="@(Model.Status == s)">@s</option> }
+    </select>
+    <button class="btn btn-outline-secondary" type="submit">Filter</button>
+</form>
+@if (Model.Page.Items.Count == 0) { <p class="text-muted">Nothing here.</p> }
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead><tr><th>Organization</th><th>Applicant</th><th>Status</th><th>Applied</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model.Page.Items)
+        {
+            <tr><td><a asp-action="Details" asp-route-id="@o.Id" dir="auto">@o.Name</a></td><td>@o.ApplicantEmail</td><td>@o.Status</td><td>@o.CreatedAt.ToString("d MMM yyyy")</td></tr>
+        }
+        </tbody></table></div>
+    @if (pages > 1)
+    {
+        <nav class="d-flex justify-content-between mt-3" aria-label="Pages">
+            <a class="btn btn-sm btn-outline-secondary @(Model.Page.Page <= 1 ? "disabled" : "")" asp-action="Index" asp-route-status="@Model.Status" asp-route-page="@(Model.Page.Page - 1)">Previous</a>
+            <span class="text-muted small">Page @Model.Page.Page of @pages</span>
+            <a class="btn btn-sm btn-outline-secondary @(Model.Page.Page >= pages ? "disabled" : "")" asp-action="Index" asp-route-status="@Model.Status" asp-route-page="@(Model.Page.Page + 1)">Next</a>
+        </nav>
+    }
+}

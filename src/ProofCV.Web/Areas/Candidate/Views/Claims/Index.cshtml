@@ -1,0 +1,25 @@
+@model PagedResult<ClaimListItem>
+@{ ViewData["Title"] = "My claims"; var types = (IReadOnlyList<ClaimTypeView>)ViewBag.Types; bool archived = ViewBag.Archived == true; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">My claims</h1><a class="btn btn-primary" href="/candidate/claims/create"><i class="bi bi-plus-lg"></i> Add a claim</a></div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-3"><select class="form-select" name="type" aria-label="Type"><option value="">All types</option>@foreach (var t in types) { <option value="@t.Id" selected="@(ViewBag.Type == t.Id)">@t.DisplayName</option> }</select></div>
+  <div class="col-md-3"><select class="form-select" name="status" aria-label="Status"><option value="">Any status</option>@foreach (var s in Enum.GetValues<ClaimStatus>()) { <option value="@s" selected="@(ViewBag.Status == s)">@VerificationLabels.Describe(s)</option> }</select></div>
+  <div class="col-md-3"><div class="form-check mt-2"><input class="form-check-input" type="checkbox" name="archived" value="true" id="arch" checked="@archived" /><label class="form-check-label" for="arch">Archived</label></div></div>
+  <div class="col-md-3"><button class="btn btn-outline-primary w-100">Filter</button></div>
+</form>
+@if (Model.Items.Count == 0) { @await Component.InvokeAsync("EmptyState", new { icon = "journal-plus", title = "No claims here", text = "Add your first claim, then verify it." }) }
+else {
+<form method="post" action="#" data-reorder-form>@Html.AntiForgeryToken()</form>
+<ul class="list-group mb-3" data-reorder-list="@(archived ? "off" : "on")">
+@foreach (var c in Model.Items) {
+  <li class="list-group-item d-flex align-items-center gap-3" data-id="@c.Id" draggable="@(archived ? "false" : "true")">
+    @if (!archived) { <i class="bi bi-grip-vertical text-muted claim-handle" aria-hidden="true"></i> }
+    <i class="bi bi-@c.TypeIcon fs-4 text-muted" aria-hidden="true"></i>
+    <div class="flex-grow-1"><a href="/candidate/claims/@c.Id" class="fw-semibold" dir="auto">@c.Title</a><div class="small text-muted" dir="auto">@c.TypeName@(string.IsNullOrEmpty(c.Organization) ? "" : " · " + c.Organization)</div></div>
+    <i class="bi bi-@(c.IsPublic ? "unlock" : "lock")" title="@(c.IsPublic ? "Public" : "Private")"></i><span class="visually-hidden">@(c.IsPublic ? "Public" : "Private")</span>
+    @await Component.InvokeAsync("VerificationBadge", new { level = c.Level, status = c.Status })
+  </li> }
+</ul>
+@await Component.InvokeAsync("Pagination", new { page = Model.Page, pageSize = Model.PageSize, totalCount = Model.TotalCount, baseUrl = "/candidate/claims?archived=" + archived.ToString().ToLowerInvariant() })
+}
+@section Scripts { <script src="~/js/claims.js" asp-append-version="true"></script> }
