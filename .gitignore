@@ -11,6 +11,7 @@ artifacts/
 App_Data/logs/
 src/ProofCV.Web/App_Data/logs/
 *.log
+*.zip
 
 # NuGet
 *.nupkg
@@ -25,7 +26,6 @@ project.fragment.lock.json
 *.user
 *.userosscache
 *.sln.docstates
-docs
 *.rsuser
 *.vspscc
 *.vssscc
