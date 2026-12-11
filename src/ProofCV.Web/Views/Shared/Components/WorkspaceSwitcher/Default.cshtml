@@ -1,10 +1,17 @@
 @model IReadOnlyList<ProofCV.Application.Platform.WorkspaceEntry>
 @if (Model.Count > 0)
 {
+  var seg = ViewContext.HttpContext.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant();
+  var current = Model.FirstOrDefault(w => string.Equals(w.Key, seg, StringComparison.OrdinalIgnoreCase))
+             ?? Model.FirstOrDefault(w => w.IsEntryPoint)
+             ?? Model[0];
   <div class="dropdown">
-    <button class="btn btn-sm btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-grid me-1"></i>Workspace</button>
+    <button class="btn btn-sm pcv-topbar-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Account type"><i class="bi bi-@current.Icon me-1"></i>@current.Label</button>
     <ul class="dropdown-menu dropdown-menu-end">
-      @foreach (var w in Model) { <li><a class="dropdown-item" href="@w.Url"><i class="bi bi-@w.Icon me-2"></i>@w.Label</a></li> }
+      @foreach (var w in Model)
+      {
+        <li><a class="dropdown-item @(w.Key == current.Key ? "active" : "")" href="@w.Url"><i class="bi bi-@w.Icon me-2"></i>@w.Label</a></li>
+      }
     </ul>
   </div>
 }

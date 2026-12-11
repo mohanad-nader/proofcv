@@ -6,8 +6,13 @@
 
   function apply(theme, animate) {
     var root = document.documentElement;
+    if (animate) root.classList.add("pcv-theme-switching");
 
     root.setAttribute("data-bs-theme", theme);
+    if (animate) {
+      void root.offsetHeight;
+      root.classList.remove("pcv-theme-switching");
+    }
 
     document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
       var dark = theme === "dark";
@@ -41,7 +46,7 @@
           ? "light"
           : "dark";
 
-      apply(next, false);
+      apply(next, true);
 
       try {
         localStorage.setItem(KEY, next);

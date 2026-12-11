@@ -7,7 +7,14 @@
         <h1>CVs that show their evidence</h1>
         <p class="lead">ProofCV lets candidates attach checks to what they claim, and lets readers see exactly what was checked and what was not.</p>
         <div class="d-flex gap-2 flex-wrap">
-            <a class="btn btn-light btn-lg" href="/account/register">Create a candidate account</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-light btn-lg" href="/workspace">Go to workspace</a>
+            }
+            else
+            {
+                <a class="btn btn-light btn-lg" href="/account/register">Create a candidate account</a>
+            }
             <a class="btn btn-outline-light btn-lg" href="/how-verification-works">How verification works</a>
             @if (Model.HasDemo) { <a class="btn btn-outline-light btn-lg" href="/p/@Model.DemoSlug">See a sample profile</a> }
         </div>

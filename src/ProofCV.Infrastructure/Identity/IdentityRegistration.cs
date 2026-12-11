@@ -21,6 +21,7 @@ public static class IdentityRegistration
         })
         .AddEntityFrameworkStores<AppDbContext>()
         .AddDefaultTokenProviders()
+        .AddErrorDescriber<FriendlyIdentityErrorDescriber>()
         .AddClaimsPrincipalFactory<AppUserClaimsPrincipalFactory>();
 
         services.ConfigureApplicationCookie(o =>
@@ -38,4 +39,26 @@ public static class IdentityRegistration
             .AddPolicy(Policies.RecruiterOnly, p => p.RequireRole(RoleNames.Recruiter));
         return services;
     }
+}
+
+/// <summary>Replaces technical ASP.NET Identity messages with clear, user-friendly phrasing.</summary>
+public sealed class FriendlyIdentityErrorDescriber : IdentityErrorDescriber
+{
+    public override IdentityError InvalidEmail(string? email) =>
+        new() { Code = nameof(InvalidEmail), Description = "Please enter a valid email address." };
+
+    public override IdentityError InvalidUserName(string? userName) =>
+        new() { Code = nameof(InvalidUserName), Description = "Please enter a valid email address." };
+
+    public override IdentityError PasswordTooShort(int length) =>
+        new() { Code = nameof(PasswordTooShort), Description = $"Password must be at least {length} characters long." };
+
+    public override IdentityError PasswordRequiresDigit() =>
+        new() { Code = nameof(PasswordRequiresDigit), Description = "Password must include at least one number (0-9)." };
+
+    public override IdentityError PasswordRequiresLower() =>
+        new() { Code = nameof(PasswordRequiresLower), Description = "Password must include at least one lowercase letter." };
+
+    public override IdentityError PasswordRequiresUpper() =>
+        new() { Code = nameof(PasswordRequiresUpper), Description = "Password must include at least one uppercase letter." };
 }

@@ -1,6 +1,18 @@
 @{
   var seg = Context.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant();
   var sidebar = seg is "candidate" or "issuer" or "recruiter" or "admin" ? seg : null;
+  var accountLabel = sidebar switch
+  {
+    "candidate" => "Candidate account",
+    "issuer" => "Issuer account",
+    "recruiter" => "Recruiter account",
+    "admin" => "Admin account",
+    _ => User.IsInRole("Admin") ? "Admin account"
+       : User.IsInRole("Issuer") ? "Issuer account"
+       : User.IsInRole("Recruiter") ? "Recruiter account"
+       : User.IsInRole("Candidate") ? "Candidate account"
+       : "ProofCV account"
+  };
 }
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
@@ -27,7 +39,7 @@
   </aside>
   <div class="pcv-main-shell">
     <header class="pcv-topbar" role="banner">
-      <div class="pcv-topbar-context"><span class="pcv-context-dot"></span><span>ProofCV workspace</span></div>
+      <div class="pcv-topbar-context"><span class="pcv-context-dot"></span><span>@accountLabel</span></div>
       <div class="pcv-topbar-actions">
         @await RenderSectionAsync("PageActions", required: false)
         @await Component.InvokeAsync("NotificationBell")
