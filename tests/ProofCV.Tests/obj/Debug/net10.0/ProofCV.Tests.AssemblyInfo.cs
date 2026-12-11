@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProofCV.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37a806289fb8b4ba592bb4c11eeb897ffc2aef5d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProofCV.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProofCV.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

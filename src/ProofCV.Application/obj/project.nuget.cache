@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "sA2MbNlB3ws=",
+  "dgSpecHash": "++vW+Z37g7A=",
   "success": true,
-  "projectFilePath": "/mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Application/ProofCV.Application.csproj",
+  "projectFilePath": "C:\\Users\\boody\\OneDrive\\Documentos\\cvproof\\proofcv\\src\\ProofCV.Application\\ProofCV.Application.csproj",
   "expectedPackageFiles": [
-    "/home/mahmoudelmalhy/.nuget/packages/microsoft.entityframeworkcore/10.0.0/microsoft.entityframeworkcore.10.0.0.nupkg.sha512",
-    "/home/mahmoudelmalhy/.nuget/packages/microsoft.entityframeworkcore.abstractions/10.0.0/microsoft.entityframeworkcore.abstractions.10.0.0.nupkg.sha512",
-    "/home/mahmoudelmalhy/.nuget/packages/microsoft.entityframeworkcore.analyzers/10.0.0/microsoft.entityframeworkcore.analyzers.10.0.0.nupkg.sha512"
+    "C:\\Users\\boody\\.nuget\\packages\\microsoft.entityframeworkcore\\10.0.0\\microsoft.entityframeworkcore.10.0.0.nupkg.sha512",
+    "C:\\Users\\boody\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\10.0.0\\microsoft.entityframeworkcore.abstractions.10.0.0.nupkg.sha512",
+    "C:\\Users\\boody\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.0\\microsoft.entityframeworkcore.analyzers.10.0.0.nupkg.sha512"
   ],
   "logs": []
 }

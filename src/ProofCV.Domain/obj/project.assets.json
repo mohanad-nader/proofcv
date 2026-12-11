@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {}
   },
@@ -8,30 +8,31 @@
     "net10.0": []
   },
   "packageFolders": {
-    "/home/mahmoudelmalhy/.nuget/packages/": {}
+    "C:\\Users\\boody\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/ProofCV.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\boody\\OneDrive\\Documentos\\cvproof\\proofcv\\src\\ProofCV.Domain\\ProofCV.Domain.csproj",
       "projectName": "ProofCV.Domain",
-      "projectPath": "/mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/ProofCV.Domain.csproj",
-      "packagesPath": "/home/mahmoudelmalhy/.nuget/packages/",
-      "outputPath": "/mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/obj/",
+      "projectPath": "C:\\Users\\boody\\OneDrive\\Documentos\\cvproof\\proofcv\\src\\ProofCV.Domain\\ProofCV.Domain.csproj",
+      "packagesPath": "C:\\Users\\boody\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\boody\\OneDrive\\Documentos\\cvproof\\proofcv\\src\\ProofCV.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "centralPackageVersionsManagementEnabled": true,
       "configFilePaths": [
-        "/home/mahmoudelmalhy/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\boody\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
       ],
       "sources": {
-        "/home/mahmoudelmalhy/.local/share/dotnetup/dotnet/library-packs": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {}
         }
@@ -46,10 +47,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "centralPackageVersions": {
           "AspNet.Security.OAuth.GitHub": "10.0.0",
@@ -89,7 +91,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/home/mahmoudelmalhy/.local/share/dotnetup/dotnet/sdk/10.0.100/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
