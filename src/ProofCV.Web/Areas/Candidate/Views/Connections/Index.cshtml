@@ -54,7 +54,10 @@
                 <li>Wait for the verdict Compilation error, then press Verify.</li>
             </ol>
             <p>Time left: <span class="pcv-countdown" data-countdown-end="@Model.ChallengeEndsAt?.ToString("O")"></span></p>
-            <form method="post" asp-action="CodeforcesConfirm"><button class="btn btn-primary" type="submit">Verify</button></form>
+            <div class="d-flex gap-2">
+                <form method="post" asp-action="CodeforcesConfirm"><button class="btn btn-primary" type="submit">Verify</button></form>
+                <form method="post" asp-action="Unlink" asp-route-provider="codeforces"><button class="btn btn-outline-secondary" type="submit">Cancel / Restart</button></form>
+            </div>
         }
         else
         {

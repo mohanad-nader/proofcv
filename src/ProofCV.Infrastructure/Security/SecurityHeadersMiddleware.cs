@@ -6,7 +6,7 @@ namespace ProofCV.Infrastructure.Security;
 // Same-origin framing is allowed because D previews the generated PDF in an iframe. All JS must be external files (no inline scripts).
 public sealed class SecurityHeadersMiddleware(RequestDelegate next)
 {
-    private const string Csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+    private const string Csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://github.com";
 
     public Task InvokeAsync(HttpContext ctx)
     {
