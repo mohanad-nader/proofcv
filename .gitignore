@@ -25,6 +25,7 @@ project.fragment.lock.json
 *.user
 *.userosscache
 *.sln.docstates
+docs
 *.rsuser
 *.vspscc
 *.vssscc
