@@ -299,3 +299,34 @@ System.InvalidOperationException: The view 'Invalid' was not found. The followin
 2026-12-11 09:37:00.206 +02:00 [INF] Email written to /mnt/Data/Studying/Extra/FullStack/Depi/ProofCV/src/ProofCV.Web/App_Data/emails/20261211073700197_mhmoud_hotmail.com_confirm-email.html. First link: https://localhost:7001/account/confirm-email?userId=01a26408-7dca-7fef-b316-79b7a04df80c&token=MzE5NzQx
 2026-12-11 09:37:11.157 +02:00 [WRN] Email confirmation failed: token decoding failed.
 2026-12-11 13:10:41.560 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 16:05:11.548 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 16:17:36.574 +02:00 [INF] Email written to C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Web\App_Data\emails\20261211141736570_candidate_proofcv.local_certificate-issued.html. First link: https://localhost:7001/verify/21MMY78T09Y611ST
+2026-12-11 16:20:36.531 +02:00 [INF] Email written to C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Web\App_Data\emails\20261211142036529_candidate_proofcv.local_verification-result.html. First link: https://localhost:7001/candidate/claims/01a2657a-1d28-7736-bebb-f0648e9ba3bf
+2026-12-11 16:35:11.730 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 16:40:30.262 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 16:42:24.464 +02:00 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert
+2026-12-11 16:42:39.954 +02:00 [INF] AuthenticationScheme: GitHub was challenged.
+2026-12-11 16:42:42.600 +02:00 [INF] AuthenticationScheme: GitHub was challenged.
+2026-12-11 16:42:46.316 +02:00 [INF] AuthenticationScheme: GitHub was challenged.
+2026-12-11 16:42:47.322 +02:00 [INF] AuthenticationScheme: GitHub was challenged.
+2026-12-11 16:42:53.377 +02:00 [INF] AuthenticationScheme: GitHub was challenged.
+2026-12-11 16:43:51.429 +02:00 [INF] Start processing HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:43:51.433 +02:00 [INF] Sending HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:43:51.777 +02:00 [INF] Received HTTP response headers after 338.961ms - 200
+2026-12-11 16:43:51.781 +02:00 [INF] End processing HTTP request after 357.8078ms - 200
+2026-12-11 16:45:54.372 +02:00 [INF] Start processing HTTP request GET https://codeforces.com/api/user.status?*
+2026-12-11 16:45:54.374 +02:00 [INF] Sending HTTP request GET https://codeforces.com/api/user.status?*
+2026-12-11 16:45:54.660 +02:00 [INF] Received HTTP response headers after 283.6386ms - 200
+2026-12-11 16:45:54.662 +02:00 [INF] End processing HTTP request after 289.8908ms - 200
+2026-12-11 16:45:56.668 +02:00 [INF] Start processing HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:45:56.670 +02:00 [INF] Sending HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:45:56.796 +02:00 [INF] Received HTTP response headers after 125.0853ms - 200
+2026-12-11 16:45:56.797 +02:00 [INF] End processing HTTP request after 130.5627ms - 200
+2026-12-11 16:46:21.046 +02:00 [INF] Start processing HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:46:21.047 +02:00 [INF] Sending HTTP request GET https://codeforces.com/api/user.info?*
+2026-12-11 16:46:21.169 +02:00 [INF] Received HTTP response headers after 120.4541ms - 200
+2026-12-11 16:46:21.172 +02:00 [INF] End processing HTTP request after 125.9167ms - 200
+2026-12-11 16:46:43.889 +02:00 [INF] Start processing HTTP request GET https://codeforces.com/api/user.status?*
+2026-12-11 16:46:43.891 +02:00 [INF] Sending HTTP request GET https://codeforces.com/api/user.status?*
+2026-12-11 16:46:44.027 +02:00 [INF] Received HTTP response headers after 134.3625ms - 200
+2026-12-11 16:46:44.029 +02:00 [INF] End processing HTTP request after 140.175ms - 200

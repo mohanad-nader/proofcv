@@ -21,3 +21,15 @@
 /mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/obj/Debug/net10.0/refint/ProofCV.Domain.dll
 /mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/obj/Debug/net10.0/ProofCV.Domain.pdb
 /mnt/Data/Studying/Extra/FullStack/Depi/Project/proofcv/src/ProofCV.Domain/obj/Debug/net10.0/ref/ProofCV.Domain.dll
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\bin\Debug\net10.0\ProofCV.Domain.deps.json
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\bin\Debug\net10.0\ProofCV.Domain.dll
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\bin\Debug\net10.0\ProofCV.Domain.pdb
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.AssemblyInfoInputs.cache
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.AssemblyInfo.cs
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.csproj.CoreCompileInputs.cache
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.sourcelink.json
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.dll
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\refint\ProofCV.Domain.dll
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ProofCV.Domain.pdb
+C:\Users\boody\OneDrive\Documentos\cvproof\proofcv\src\ProofCV.Domain\obj\Debug\net10.0\ref\ProofCV.Domain.dll

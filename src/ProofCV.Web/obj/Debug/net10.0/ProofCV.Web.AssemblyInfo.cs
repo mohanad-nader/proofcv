@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProofCV.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37a806289fb8b4ba592bb4c11eeb897ffc2aef5d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a7f0c52d60ce85fdbe3eee390e6e4729d42a2481")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProofCV.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProofCV.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
